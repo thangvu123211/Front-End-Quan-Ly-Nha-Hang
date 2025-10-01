@@ -1,0 +1,106 @@
+<div class="relative h-96 bg-gradient-to-r from-pink-500 to-orange-400">
+    <!-- Header content -->
+    <div class="absolute top-10 left-10 z-10 text-white">
+        <h1 class="text-5xl font-bold">Hello Admin</h1>
+        <p class="mt-4 max-w-lg">
+            Đây Là Trang Quản Lý khách hàng đặt bàn
+        </p>
+
+    </div>
+</div>
+
+<div class="container mx-auto px-4 -mt-32 flex flex-wrap lg:flex-nowrap gap-6">
+    <div class="w-full lg:w-full bg-white shadow-lg rounded-lg p-6 relative z-10">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-semibold">Trang Quản Lý Đặt Bàn </h3>
+        </div>
+
+        <div *ngIf="showForm" class="p-6 bg-gray-50 rounded-lg shadow mb-6">
+            <!-- tiêu đề động -->
+            <h2 class="text-2xl font-bold mb-6 text-gray-700">
+                Cập nhật đặt bàn
+            </h2>
+
+            <!-- form động: nếu có editingUserId thì updateUser(), còn không thì addUser() -->
+            <form (ngSubmit)="updateDatBan()" *ngIf="showForm" class="max-w-3xl p-4 bg-white shadow rounded-lg">
+                <div>
+                    <label class="block text-gray-600 mb-1">Trạng Thái</label>
+                    <select [(ngModel)]="newDatBan.TRANGTHAI" name="TRANGTHAI"
+                        class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" required>
+                        <option [ngValue]="1">Đã Xác Nhận</option>
+                        <option [ngValue]="0">Đang Chờ Xác Nhận</option>
+                        <option [ngValue]="2">Đã Hủy</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-3 justify-end mt-4">
+                    <button type="submit" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded shadow">
+                        Cập nhật trạng thái
+                    </button>
+                    <button type="button" (click)="resetForm()"
+                        class="bg-red-400 hover:bg-gray-500 text-white py-2 px-4 rounded shadow">
+                        Hủy
+                    </button>
+                </div>
+            </form>
+
+
+
+        </div>
+
+        <div *ngIf="!showForm" class="p-4 ml-2 ">
+            <h2 class="text-2xl font-bold mb-4">Danh sách đặt bàn</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-2 border">Số Thứ Tự</th>
+                            <th class="px-4 py-2 border">Tên Khách Hàng</th>
+                            <th class="px-4 py-2 border">Số Điện Thoại</th>
+                            <th class="px-4 py-2 border">Tên Bàn Ăn</th>
+                            <th class="px-4 py-2 border">Ngày Đặt Bàn</th>
+                            <th class="px-4 py-2 border">Giờ Đặt Bàn</th>
+                            <th class="px-4 py-2 border">Ghi Chú</th>
+                            <th class="px-4 py-2 border">Trạng Thái</th>
+                            <th class="px-4 py-2 border">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let items of DatBan; let i = index" class="hover:bg-gray-50">
+                            <!-- STT -->
+                            <td class="px-4 py-2 border text-center">{{ i + 1 }}</td>
+
+                            <!-- Tên món ăn -->
+                            <td class="px-4 py-2 border">{{ items.TENKHACHHANG }}</td>
+
+                            <!-- Tên loại món -->
+                            <td class="px-4 py-2 border">{{ items.SDT }}</td>
+                            <td class="px-4 py-2 border">{{ items.TENBAN }}</td>
+                            <td class="px-4 py-2 border">{{ items.NGAYDATBAN | date:'dd/MM/yyyy' }}</td>
+                            <td class="px-4 py-2 border">{{ items.GIODATBAN?.substring(0,5) }}</td>
+                            <td class="px-4 py-2 border">{{ items.GHICHU }}</td>
+                            <!-- Trạng thái -->
+                            <td class="px-4 py-2 border text-center">
+                                <span *ngIf="items.TRANGTHAI == 1" class="text-green-600 font-semibold">Đã Xác Nhận
+                                </span>
+                                <span *ngIf="items.TRANGTHAI == 0" class="text-red-600 font-semibold">Đang Chờ Xác
+                                    Nhận</span>
+                                <span *ngIf="items.TRANGTHAI == 2" class="text-yellow-600 font-semibold">Đã Hủy</span>
+                            </td>
+
+                            <!-- Action buttons -->
+                            <td class="px-4 py-2 border text-center">
+                                <div class="flex gap-2 justify-center">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded"
+                                        (click)="startEditDatBan(items)">Trạng Thái</button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white py-1 px-2 rounded" (click)="deleteDatBan(items.MADATBAN)">Xóa</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <hr class="my-4 border-gray-300">
+    </div>
+</div>

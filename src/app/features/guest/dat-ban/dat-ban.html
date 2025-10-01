@@ -1,0 +1,102 @@
+<app-toast-message
+  [show]="toast.show"
+  [message]="toast.message"
+  [type]="toast.type">
+</app-toast-message>
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="container mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-8 mt-12">
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">Đặt Bàn Nhà Hàng</h1>
+      <p class="text-gray-500">Chọn bàn và thời gian phù hợp với bạn</p>
+    </div>
+
+    <!-- Table Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div *ngFor="let table of BanAn" class="relative">
+        <mat-card class="cursor-pointer hover:shadow-lg transition duration-200" (click)="selectTable(table.MA_BAN)"
+          [ngClass]="selectedTableId === table.MA_BAN ? 'ring-4 ring-blue-500' : ''">
+
+          <!-- Ảnh -->
+          <img mat-card-image [src]="table.ANH_BAN || 'https://via.placeholder.com/300x200?text=Bàn+' + table.MA_BAN"
+            alt="Bàn {{table.MA_BAN}}" class="rounded-lg h-48 w-full object-cover" />
+
+          <!-- Trạng thái -->
+          <div class="absolute top-2 right-2 px-2 py-1 rounded-full text-white text-xs"
+            [ngClass]="table.TRANGTHAI === 1 ? 'bg-green-500' : 'bg-red-500'">
+            {{ table.TRANGTHAI === 1 ? 'Còn chỗ' : 'Hết chỗ' }}
+          </div>
+
+          <!-- Hiện chữ Đã chọn nếu là bàn đang chọn (badge nổi ra ngoài) -->
+          <div *ngIf="selectedTableId === table.MA_BAN"
+            class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white text-xs px-3 py-1 rounded-full shadow">
+            Đã chọn
+          </div>
+
+          <!-- Nội dung -->
+          <mat-card-content class="mt-2">
+            <div class="flex justify-between items-center">
+              <div class="flex flex-col text-sm text-gray-700 mt-2">
+                <span class="my-1">Số chỗ ngồi: {{ table.SO_CHO_NGOI }}</span>
+                <span>Tên bàn: {{ table.TENBAN }}</span>
+              </div>
+              <div [ngClass]="table.TRANGTHAI === 0 ? 'bg-red-500':'bg-green-500'" class="w-3 h-3 rounded-full">
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+
+
+    <!-- Time Selection -->
+    <mat-card class="p-6 mb-6 shadow-lg rounded-xl">
+      <h2 class="text-xl font-semibold mb-2">Chọn Thời Gian</h2>
+      <p class="text-gray-500 mb-4">Vui lòng chọn ngày và giờ đặt bàn</p>
+
+      <div class="flex flex-col md:flex-row gap-4">
+        <!-- Ngày -->
+        <mat-form-field appearance="fill" class="flex-1">
+          <mat-label>Ngày</mat-label>
+          <input matInput [matDatepicker]="picker" placeholder="Chọn ngày" [(ngModel)]="selectedDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Giờ -->
+        <mat-form-field appearance="fill" class="flex-1">
+          <mat-label>Giờ</mat-label>
+          <mat-select [(ngModel)]="selectedHour">
+            <mat-option *ngFor="let hour of GIODATBAN" [value]="hour">
+              {{ hour }}:00
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Kết quả hiển thị -->
+      <div class="mt-4 p-3 bg-gray-100 rounded-lg text-center" *ngIf="selectedDate && selectedHour">
+        <p class="text-gray-600">Bạn đã đặt bàn vào ngày:</p>
+        <p class="text-lg font-semibold text-indigo-600">
+          {{ selectedDate | date:'dd/MM/yyyy' }}
+        </p>
+        <p class="text-gray-600">Bạn đã đặt bàn vào giờ:</p>
+        <p class="text-lg font-semibold text-indigo-600">
+          {{ selectedHour }}:00
+        </p>
+        <p>Hãy ấn nút xác nhận đặt bàn ở bên dưới</p>
+      </div>
+    </mat-card>
+
+
+    <!-- Reservation Button -->
+    <div class="text-center">
+      <button mat-raised-button color="primary" class="px-8 py-3 text-lg" (click)="openQuickView()">
+        Đặt Bàn Ngay
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,165 @@
+<div class="relative h-96 bg-gradient-to-r from-pink-500 to-orange-400">
+    <!-- Header content -->
+    <div class="absolute top-10 left-10 z-10 text-white">
+        <h1 class="text-5xl font-bold">Hello Admin</h1>
+        <p class="mt-4 max-w-lg">
+            Đây Là Trang Quản Lý Món Ăn
+        </p>
+        <!-- Bạn có thể để nút này mở form luôn -->
+        <a (click)="showForm = true"
+            class="mt-4 inline-block bg-cyan-400 hover:bg-cyan-500 text-white font-semibold py-2 px-4 rounded">
+            Thêm Mới Món Ăn
+        </a>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 -mt-32 flex flex-wrap lg:flex-nowrap gap-6">
+    <div class="w-full lg:w-full bg-white shadow-lg rounded-lg p-6 relative z-10">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-semibold">Trang Quản Lý Món ăn </h3>
+            <button *ngIf="!showForm" class="bg-indigo-500 hover:bg-indigo-600 text-white py-1 px-3 rounded text-sm"
+                (click)="showForm = true">
+                Thêm Mới
+            </button>
+        </div>
+
+        <!-- FORM thêm mới -->
+        <div *ngIf="showForm" class="p-6 bg-gray-50 rounded-lg shadow mb-6">
+            <!-- tiêu đề động -->
+            <h2 class="text-2xl font-bold mb-6 text-gray-700">
+                {{ editingMonAnId ? 'Cập nhật loại món ăn' : 'Thêm loại món ăn' }}
+            </h2>
+
+            <!-- form động: nếu có editingUserId thì updateUser(), còn không thì addUser() -->
+            <form (ngSubmit)="editingMonAnId ? updateMonAn() : addMonAn()" #userForm="ngForm"
+            class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl p-4 bg-white shadow rounded-lg">
+
+                <!-- Tên Món Ăn -->
+                <div>
+                    <label class="block text-gray-600 mb-1">Tên Món Ăn</label>
+                    <input type="text" name="TEN_MON" [(ngModel)]="newMonAn.TEN_MON"
+                        class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200"
+                        placeholder="Nhập tên món ăn" required />
+                </div>
+
+                <!-- Loại Món Ăn (Select from DB) -->
+                <div>
+                    <label class="block text-gray-600 mb-1">Loại Món Ăn</label>
+                    <select name="MALOAIMONAN" [(ngModel)]="newMonAn.MALOAIMONAN"
+                        class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" required>
+                        <option value="">-- Chọn loại món --</option>
+                        <option *ngFor="let loai of LoaiMonAn" [value]="loai.MALOAIMONAN">
+                            {{ loai.TENLOAIMONAN }}
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Giá Bán -->
+                <div>
+                    <label class="block text-gray-600 mb-1">Giá Bán</label>
+                    <input type="number" name="GIA" [(ngModel)]="newMonAn.GIA"
+                        class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200"
+                        placeholder="Nhập giá bán" required min="0" />
+                </div>
+
+                <!-- Trạng Thái -->
+                <div>
+                    <label class="block text-gray-600 mb-1">Trạng Thái</label>
+                    <select name="TRANGTHAI_MONAN" [(ngModel)]="newMonAn.TRANGTHAI_MONAN"
+                        class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" required>
+                        <option [value]="1">Còn bán</option>
+                        <option [value]="0">Ngừng bán</option>
+                    </select>
+                </div>
+
+                <!-- Ảnh + preview -->
+                <div class="col-span-1 md:col-span-2 flex items-center gap-4 mt-2">
+                    <div class="flex-1">
+                        <label class="block text-gray-600 mb-1">Ảnh món ăn</label>
+                        <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*"
+                            class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" />
+                    </div>
+                    <div *ngIf="previewUrl" class="flex-shrink-0">
+                        <img [src]="previewUrl" alt="Preview" class="w-24 h-24 object-cover border rounded-md" />
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-span-1 md:col-span-2 flex gap-3 justify-end mt-4">
+                    <button type="submit" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded shadow">
+                       {{ editingMonAnId ? 'Cập nhật món ăn' : 'Thêm món ăn' }}
+                    </button>
+                    <button type="button" 
+                        class="bg-red-400 hover:bg-gray-500 text-white py-2 px-4 rounded shadow" (click)="resetForm()">
+                        Hủy
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+
+
+
+        <!-- Danh sách user -->
+        <div *ngIf="!showForm" class="p-4 ml-2 ">
+            <h2 class="text-2xl font-bold mb-4">Danh sách loại món ăn</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-2 border">Số Thứ Tự</th>
+                            <th class="px-4 py-2 border">Ảnh Món Ăn</th>
+                            <th class="px-4 py-2 border">Tên Món Ăn</th>
+                            <th class="px-4 py-2 border">Tên Loại Món Ăn</th>
+                            <th class="px-4 py-2 border">Giá Bán</th>
+                            <th class="px-4 py-2 border">Trạng Thái</th>
+                            <th class="px-4 py-2 border">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let items of MonAn; let i = index" class="hover:bg-gray-50">
+                            <!-- STT -->
+                            <td class="px-4 py-2 border text-center">{{ i + 1 }}</td>
+
+                            <!-- Ảnh món ăn -->
+                            <td class="px-4 py-2 border text-center">
+                                <img *ngIf="items.ANH_MON_AN" [src]="items.ANH_MON_AN" alt="Ảnh món ăn"
+                                    class="w-10 h-10 rounded-full object-cover mx-auto" />
+                                <span *ngIf="!items.ANH_MON_AN" class="text-gray-400 italic">Không có ảnh</span>
+                            </td>
+
+                            <!-- Tên món ăn -->
+                            <td class="px-4 py-2 border">{{ items.TEN_MON }}</td>
+
+                            <!-- Tên loại món -->
+                            <td class="px-4 py-2 border">{{ items.TENLOAIMONAN }}</td>
+
+                            <!-- Giá -->
+                            <td class="px-4 py-2 border text-right">{{ items.GIA | number }} đ</td>
+
+                            <!-- Trạng thái -->
+                            <td class="px-4 py-2 border text-center">
+                                <span *ngIf="items.TRANGTHAI_MONAN == 1" class="text-green-600 font-semibold">Còn
+                                    bán</span>
+                                <span *ngIf="items.TRANGTHAI_MONAN == 0" class="text-red-600 font-semibold">Ngừng
+                                    bán</span>
+                            </td>
+
+                            <!-- Action buttons -->
+                            <td class="px-4 py-2 border text-center">
+                                <div class="flex gap-2 justify-center">
+                                    <button
+                                        class="bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded" (click)="startEditMonAn(items)">Sửa</button>
+                                    <button
+                                        class="bg-red-500 hover:bg-red-600 text-white py-1 px-2 rounded" (click)="deleteMonAn(items.MA_MON_AN)">Xóa</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <hr class="my-4 border-gray-300">
+    </div>
+</div>

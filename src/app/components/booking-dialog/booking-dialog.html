@@ -1,0 +1,55 @@
+<div class="relative p-6">
+    <!-- Nút đóng -->
+    <button mat-icon-button (click)="close()" class="absolute right-2">
+        <mat-icon>close</mat-icon>
+    </button>
+
+    <!-- Bố cục -->
+    <div class="flex gap-6 mt-6">
+        <!-- Ảnh bàn ăn -->
+        <img [src]="data.table?.ANH_BAN"
+            class="w-48 h-48 object-cover rounded-lg shadow" />
+
+        <!-- Nội dung -->
+        <div class="flex-1">
+            <h2 class="text-2xl font-semibold mb-2">Xác nhận đặt bàn</h2>
+            <p class="mb-4">
+                <strong>Bàn:</strong>
+                {{ data.table ? (data.table.TENBAN || ('Bàn ' + data.table.MA_BAN)) : 'Chưa chọn' }}
+            </p>
+            <p class="mb-2">
+                <strong>Ngày:</strong>
+                {{ data.NGAYDATBAN ? (data.NGAYDATBAN | date:'dd/MM/yyyy') : 'Chưa chọn' }}
+            </p>
+            <p class="mb-2">
+                <strong>Giờ:</strong>
+                {{ data.GIODATBAN !== null ? (data.GIODATBAN + ':00') : 'Chưa chọn' }}
+            </p>
+
+            <!-- Form nhập thông tin -->
+            <mat-form-field appearance="fill" class="w-full mb-3 rounded-xl">
+                <mat-label>Tên khách hàng</mat-label>
+                <input matInput [(ngModel)]="TENKHACHHANG">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="w-full mb-3 rounded-xl">
+                <mat-label>Số điện thoại</mat-label>
+                <input matInput type="tel" [(ngModel)]="SDT">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="w-full mb-3 rounded-xl">
+                <mat-label>Ghi chú</mat-label>
+                <textarea matInput rows="3" placeholder="Ví dụ: Muốn ngồi gần cửa sổ , Bàn ăn riêng tư , Gia đình..."
+                    [(ngModel)]="GHICHU"></textarea>
+            </mat-form-field>
+            <div class="justify-between">
+                <strong>Nếu khách hàng trễ đặt bàn 15 phút đến 30 phút thì bàn của khách hàng sẽ tự động hủy , Cảm ơn khách hàng đã đặt bàn</strong>
+            </div>
+            <!-- Nút -->
+            <div class="flex gap-2 mt-4 justify-end">
+                <button mat-raised-button color="primary" (click)="confirm()">Xác nhận</button>
+                <button mat-stroked-button color="warn" (click)="close()">Hủy</button>
+            </div>
+        </div>
+    </div>
+</div>

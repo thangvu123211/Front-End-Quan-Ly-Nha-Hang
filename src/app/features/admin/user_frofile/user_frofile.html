@@ -1,0 +1,172 @@
+<div class="relative h-96 bg-gradient-to-r from-pink-500 to-orange-400">
+  <!-- Header content -->
+  <div class="absolute top-10 left-10 z-10 text-white">
+    <h1 class="text-5xl font-bold">Hello Admin</h1>
+    <p class="mt-4 max-w-lg">
+      Đây Là Trang Quản Lý Nhân Viên
+    </p>
+    <!-- Bạn có thể để nút này mở form luôn -->
+    <a href="#!" (click)="showForm = true"
+      class="mt-4 inline-block bg-cyan-400 hover:bg-cyan-500 text-white font-semibold py-2 px-4 rounded">
+      Thêm Mới Nhân Viên
+    </a>
+  </div>
+</div>
+
+<div class="container mx-auto px-4 -mt-32 flex flex-wrap lg:flex-nowrap gap-6">
+  <div class="w-full lg:w-full bg-white shadow-lg rounded-lg p-6 relative z-10">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-xl font-semibold">Trang Quản Lý Nhân Viên</h3>
+      <button *ngIf="!showForm" class="bg-indigo-500 hover:bg-indigo-600 text-white py-1 px-3 rounded text-sm"
+        (click)="showForm = true">
+        Thêm Mới
+      </button>
+    </div>
+
+    <!-- FORM thêm mới -->
+    <div *ngIf="showForm" class="p-6 bg-gray-50 rounded-lg shadow mb-6">
+      <!-- tiêu đề động -->
+      <h2 class="text-2xl font-bold mb-6 text-gray-700">
+        {{ editingUserId ? 'Cập nhật nhân viên' : 'Thêm nhân viên mới' }}
+      </h2>
+
+      <!-- form động: nếu có editingUserId thì updateUser(), còn không thì addUser() -->
+      <form (ngSubmit)="editingUserId ? updateUser() : addUser()" #userForm="ngForm"
+        class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl">
+
+        <!-- Họ tên -->
+        <div>
+          <label class="block text-gray-600 mb-1">Họ tên</label>
+          <input class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" type="text"
+            placeholder="Nhập họ tên" [(ngModel)]="newUser.HOTEN" name="HOTEN" required>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-gray-600 mb-1">Email</label>
+          <input class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" type="email"
+            placeholder="Nhập email" [(ngModel)]="newUser.EMAIL" name="EMAIL" autocomplete="off" required>
+        </div>
+
+        <!-- Mật khẩu -->
+        <div>
+          <label class="block text-gray-600 mb-1">Mật khẩu</label>
+          <input class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" type="password"
+            placeholder="Nhập mật khẩu" [(ngModel)]="newUser.MATKHAU" name="MATKHAU" autocomplete="new-password"
+            required>
+        </div>
+
+        <!-- Giới tính -->
+        <div>
+          <label class="block text-gray-600 mb-1">Giới tính</label>
+          <select class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200"
+            [(ngModel)]="newUser.GIOITINH" name="GIOITINH" required>
+            <option value="">-- Chọn Giới Tính --</option>
+            <option value="Nam">Nam</option>
+            <option value="Nu">Nữ</option>
+          </select>
+        </div>
+
+        <!-- Địa chỉ -->
+        <div>
+          <label class="block text-gray-600 mb-1">Địa chỉ</label>
+          <input class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" type="text"
+            placeholder="Nhập địa chỉ" [(ngModel)]="newUser.DIACHI" name="DIACHI">
+        </div>
+
+        <!-- Ngày sinh -->
+        <div>
+          <label class="block text-gray-600 mb-1">Ngày sinh</label>
+          <input class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" type="date"
+            [(ngModel)]="newUser.NGAYSINH" name="NGAYSINH">
+        </div>
+
+        <!-- Loại nhân viên -->
+        <div>
+          <label class="block text-gray-600 mb-1">Loại Nhân Viên</label>
+          <select class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200"
+            [(ngModel)]="newUser.LOAINHANVIEN" name="LOAINHANVIEN" required>
+            <option value="">-- Chọn loại nhân viên --</option>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <!-- Ảnh + preview -->
+        <div class="col-span-1 md:col-span-2 flex items-center gap-4">
+          <div class="flex-1">
+            <label class="block text-gray-600 mb-1">Ảnh nhân viên</label>
+            <input #fileInput class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200"
+              type="file" (change)="onFileSelected($event)" accept="image/*">
+          </div>
+          <div *ngIf="previewUrl" class="flex-shrink-0">
+            <img [src]="previewUrl" alt="Preview" class="w-24 h-24 object-cover border rounded-md" />
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="col-span-1 md:col-span-2 flex gap-3 justify-end mt-4">
+          <button type="submit" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded shadow">
+            {{ editingUserId ? 'Cập nhật' : 'Thêm Nhân Viên' }}
+          </button>
+          <button type="button" class="bg-red-400 hover:bg-gray-500 text-white py-2 px-4 rounded shadow"
+            (click)="resetForm()">
+            Hủy
+          </button>
+        </div>
+      </form>
+    </div>
+
+
+
+
+    <!-- Danh sách user -->
+    <div *ngIf="!showForm" class="p-4 ml-2 ">
+      <h2 class="text-2xl font-bold mb-4">Danh sách người dùng</h2>
+      <div class="overflow-x-auto">
+        <table class="min-w-full border border-gray-300">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="px-4 py-2 border">Số Thứ Tự</th>
+              <th class="px-4 py-2 border">Họ tên</th>
+              <th class="px-4 py-2 border">Ảnh</th>
+              <th class="px-4 py-2 border">Giới Tính</th>
+              <th class="px-4 py-2 border">Ngày sinh</th>
+              <th class="px-4 py-2 border">Địa Chỉ</th>
+              <th class="px-4 py-2 border">Email</th>
+              <th class="px-4 py-2 border">Mật Khẩu</th>
+              <th class="px-4 py-2 border">Loại nhân viên</th>
+              <th class="px-4 py-2 border">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of user; let i = index">
+              <td class="px-4 py-2 border">{{ i + 1 }}</td>
+              <td class="px-4 py-2 border">{{ user.HOTEN }}</td>
+              <td class="px-4 py-2 border">
+                <img *ngIf="user.ANHNV" [src]="user.ANHNV" alt="Ảnh nhân viên"
+                  class="w-10 h-10 rounded-full object-cover" />
+                <span *ngIf="!user.ANHNV" class="text-gray-400 italic">Không có ảnh</span>
+              </td>
+              <td class="px-4 py-2 border">{{ user.GIOITINH }}</td>
+              <td class="px-4 py-2 border">{{ user.NGAYSINH | date:'dd/MM/yyyy' }}</td>
+              <td class="px-4 py-2 border">{{ user.DIACHI }}</td>
+              <td class="px-4 py-2 border">{{ user.EMAIL }}</td>
+              <td class="px-4 py-2 border">{{ user.MATKHAU }}</td>
+              <td class="px-4 py-2 border">{{ user.LOAINHANVIEN }}</td>
+              <td class="px-4 py-2 border">
+                <div class="flex gap-2">
+                  <button class="bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded"
+                    (click)="startEditUser(user)">Sửa</button>
+                  <button class="bg-red-500 hover:bg-red-600 text-white py-1 px-2 rounded"
+                    (click)="deleteUser(user.MA_NV)">Xóa</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <hr class="my-4 border-gray-300">
+  </div>
+</div>

@@ -1,0 +1,156 @@
+<div class="relative h-96 bg-gradient-to-r from-pink-500 to-orange-400">
+    <!-- Header content -->
+    <div class="absolute top-10 left-10 z-10 text-white">
+        <h1 class="text-5xl font-bold">Hello Admin</h1>
+        <p class="mt-4 max-w-lg">
+            Đây Là Trang Quản Lý Bàn Ăn
+        </p>
+        <!-- Bạn có thể để nút này mở form luôn -->
+        <a (click)="showForm = true"
+            class="mt-4 inline-block bg-cyan-400 hover:bg-cyan-500 text-white font-semibold py-2 px-4 rounded">
+            Thêm Mới Bàn Ăn
+        </a>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 -mt-32 flex flex-wrap lg:flex-nowrap gap-6">
+    <div class="w-full lg:w-full bg-white shadow-lg rounded-lg p-6 relative z-10">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-semibold">Trang Quản Lý Bàn Ăn </h3>
+            <button *ngIf="!showForm" class="bg-indigo-500 hover:bg-indigo-600 text-white py-1 px-3 rounded text-sm"
+                (click)="showForm = true">
+                Thêm Mới
+            </button>
+        </div>
+
+        <!-- FORM thêm mới -->
+        <div *ngIf="showForm" class="p-6 bg-gray-50 rounded-lg shadow mb-6">
+            <!-- tiêu đề động -->
+            <h2 class="text-2xl font-bold mb-6 text-gray-700">
+                {{ editingBanAnId ? 'Cập nhật bàn ăn' : 'Thêm loại bàn ăn' }}
+            </h2>
+
+            <!-- form động: nếu có editingUserId thì updateUser(), còn không thì addUser() -->
+            <form (ngSubmit)="editingBanAnId ? updateBanAn() : addBanAn()" #userForm="ngForm"
+                class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl p-4 bg-white shadow rounded-lg">
+
+                <!-- Tên Món Ăn -->
+                <div>
+                    <label class="block text-gray-600 mb-1">Tên Bàn Ăn</label>
+                    <input type="text" name="TENBAN" [(ngModel)]="newBanAn.TENBAN"
+                        class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200"
+                        placeholder="Nhập tên bàn ăn" required />
+                </div>
+
+                <!-- Giá Bán -->
+                <div>
+                    <label class="block text-gray-600 mb-1">Số Chỗ Ngồi</label>
+                    <input type="number" name="SO_CHO_NGOI" [(ngModel)]="newBanAn.SO_CHO_NGOI"
+                        class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200"
+                        placeholder="Nhập số chỗ ngồi" required min="0" />
+                </div>
+
+                <!-- Trạng Thái -->
+                <div>
+                    <label class="block text-gray-600 mb-1">Trạng Thái</label>
+                    <select name="TRANGTHAI" [(ngModel)]="newBanAn.TRANGTHAI"
+                        class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" required>
+                        <option [value]="1">Còn Bàn</option>
+                        <option [value]="0">Hết Bàn</option>
+                    </select>
+                </div>
+
+                <!-- Ảnh + preview -->
+                <div class="col-span-1 md:col-span-2 flex items-center gap-4 mt-2">
+                    <div class="flex-1">
+                        <label class="block text-gray-600 mb-1">Ảnh bàn Ăn</label>
+                        <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*"
+                            class="border border-gray-300 rounded p-2 w-full focus:ring focus:ring-indigo-200" />
+                    </div>
+                    <div *ngIf="previewUrl" class="flex-shrink-0">
+                        <img [src]="previewUrl" alt="Preview" class="w-24 h-24 object-cover border rounded-md" />
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-span-1 md:col-span-2 flex gap-3 justify-end mt-4">
+                    <button type="submit" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded shadow">
+                        {{ editingBanAnId ? 'Cập nhật bàn ăn' : 'Thêm bàn ăn' }}
+                    </button>
+                    <button type="button" class="bg-red-400 hover:bg-gray-500 text-white py-2 px-4 rounded shadow"
+                        (click)="resetForm()">
+                        Hủy
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+
+
+
+        <!-- Danh sách user -->
+        <div *ngIf="!showForm" class="p-4 ml-2 ">
+            <h2 class="text-2xl font-bold mb-4">Danh sách bàn ăn</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-2 border">Số Thứ Tự</th>
+                            <th class="px-4 py-2 border">Ảnh Bàn</th>
+                            <th class="px-4 py-2 border">Ảnh QR Bàn Ăn</th>
+                            <th class="px-4 py-2 border">Tên Bàn</th>
+                            <th class="px-4 py-2 border">Số Chỗ Ngồi</th>
+                            <th class="px-4 py-2 border">Trạng Thái</th>
+                            <th class="px-4 py-2 border">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let items of BanAn; let i = index" class="hover:bg-gray-50">
+                            <!-- STT -->
+                            <td class="px-4 py-2 border text-center">{{ i + 1 }}</td>
+
+                            <!-- Ảnh món ăn -->
+                            <td class="px-4 py-2 border text-center">
+                                <img *ngIf="items.ANH_BAN" [src]="items.ANH_BAN" alt="Ảnh món ăn"
+                                    class="w-10 h-10 rounded-full object-cover mx-auto" />
+                                <span *ngIf="!items.ANH_BAN" class="text-gray-400 italic">Không có ảnh</span>
+                            </td>
+                            <td class="px-4 py-2 border text-center">
+                                <img *ngIf="items.ANH_QR" [src]="items.ANH_QR" alt="QR code"
+                                    class="w-16 h-16 object-cover mx-auto" />
+                                <span *ngIf="!items.ANH_QR" class="text-gray-400 italic">Không có QR</span>
+                            </td>
+
+                            <!-- Tên món ăn -->
+                            <td class="px-4 py-2 border">{{ items.TENBAN }}</td>
+
+                            <!-- Tên loại món -->
+                            <td class="px-4 py-2 border">{{ items.SO_CHO_NGOI }}</td>
+
+
+                            <!-- Trạng thái -->
+                            <td class="px-4 py-2 border text-center">
+                                <span *ngIf="items.TRANGTHAI == 1" class="text-green-600 font-semibold">Còn Bàn</span>
+                                <span *ngIf="items.TRANGTHAI == 0" class="text-red-600 font-semibold">Hết Bàn</span>
+                            </td>
+
+                            <!-- Action buttons -->
+                            <td class="px-4 py-2 border text-center">
+                                <div class="flex gap-2 justify-center">
+                                    <button class="bg-green-500 text-white px-2 py-1 rounded" (click)="printQR(items.ANH_QR)">In QR</button>
+
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded"
+                                        (click)="startEditBanAn(items)">Sửa</button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white py-1 px-2 rounded"
+                                        (click)="deleteBanAn(items.MA_BAN)">Xóa</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <hr class="my-4 border-gray-300">
+    </div>
+</div>

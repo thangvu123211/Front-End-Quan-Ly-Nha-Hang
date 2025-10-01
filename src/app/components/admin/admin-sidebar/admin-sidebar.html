@@ -1,0 +1,111 @@
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <nav class="flex flex-col w-64 bg-white shadow-md h-screen fixed top-0 left-0 z-40" id="sidenav-main">
+    <div class="flex flex-col flex-1">
+      <!-- Toggler -->
+      <button class="md:hidden p-2" type="button" aria-controls="sidenav-collapse-main">
+        <span class="block w-5 h-0.5 bg-gray-600 mb-1"></span>
+        <span class="block w-5 h-0.5 bg-gray-600"></span>
+      </button>
+
+      <!-- Brand -->
+      <a class="pt-0 px-4 flex items-center gap-2" routerLinkActive="active">
+  <img src="../../../../assets/footermoi.png" class="h-[80px] md:h-[110px] w-auto">
+  <span class="font-bold tracking-wide text-[#d4af7a]">FRESH FOOD</span>
+</a>
+<hr class="my-3 border-gray-400">
+      <!-- User (mobile only) -->
+      <ul class="flex items-center md:hidden px-4 py-2 space-x-4">
+        <!-- ... giữ nguyên phần dropdown user ... -->
+      </ul>
+
+      <!-- Collapse -->
+      <div class="flex-1 overflow-y-auto px-4 py-2" id="sidenav-collapse-main">
+        <!-- Collapse header (mobile) -->
+        <div class="flex items-center justify-between md:hidden border-b pb-2 mb-2">
+          <a routerLinkActive="active">
+            <img src="./assets/img/brand/blue.png" class="h-8">
+          </a>
+          <button type="button" class="p-2" >
+            <span class="block w-5 h-0.5 bg-gray-600 mb-1"></span>
+            <span class="block w-5 h-0.5 bg-gray-600"></span>
+          </button>
+        </div>
+
+        <!-- Form (mobile only) -->
+        <form class="my-3 md:hidden">
+          <div class="relative">
+            <input type="search"
+              class="w-full rounded-lg border-gray-300 pl-10 pr-4 py-2 focus:ring focus:ring-indigo-500"
+              placeholder="Search" aria-label="Search">
+            <span class="absolute left-3 top-2 text-gray-400">
+              <i class="fa fa-search"></i>
+            </span>
+          </div>
+        </form>
+
+        <!-- Navigation -->
+        <ul>
+          <li class="mb-2 mt-5">
+            <a [routerLink]="['/admin/dashboard']"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>dashboard</mat-icon> Trang Tổng Quan
+            </a>
+          </li>
+
+          <li class="mb-2 ">
+            <a [routerLink]="['/admin/account_admin']"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>person</mat-icon> Trang Cá Nhân
+            </a>
+          </li>
+          <li class="mb-2">
+            <a [routerLink]="['/admin/user_profile']"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>article_person</mat-icon> Bảng Nhân Viên
+            </a>
+          </li>
+          <li class="mb-2">
+            <a [routerLink]="['/admin/mon_an']"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>dinner_dining</mat-icon> Món Ăn
+            </a>
+          </li>
+          <li class="mb-2">
+            <a [routerLink]="['/admin/loai_mon_an']"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>room_service</mat-icon> Loại Món Ăn
+            </a>
+          </li>
+          <li class="mb-2">
+            <a [routerLink]="['/admin/Ban_An']"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>deck</mat-icon> Bàn Ăn
+            </a>
+          </li>
+          <li class="mb-2">
+            <a [routerLink]="['/admin/khach_hang_dat_ban']"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>table_bar</mat-icon> Khách Hàng Đặt Bàn
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="" target="_blank"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>list_alt_check</mat-icon> Đặt Hàng
+            </a>
+          </li>
+          
+          <li class="mb-2">
+            <a [routerLink]="['/admin/hoa_don']"
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+              <mat-icon>receipt_long</mat-icon> Hóa Đơn
+            </a>
+          </li>
+          
+        </ul>
+
+        
+      </div>
+    </div>
+  </nav>

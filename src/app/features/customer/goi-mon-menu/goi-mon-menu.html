@@ -1,0 +1,129 @@
+<div class="flex flex-col md:flex-row h-screen bg-gray-100">
+  <!-- Sidebar -->
+  <aside class="w-full md:w-1/4 bg-white shadow-lg p-4 overflow-auto">
+    <h2 class="text-xl font-bold mb-6 text-gray-700 border-b pb-2">
+      🍽️ Danh mục món ăn
+    </h2>
+    
+    <mat-nav-list class="flex flex-col gap-3">
+
+      <!-- Tất cả món -->
+      <mat-list-item (click)="getAllMonAn()" [class.bg-yellow-100]="selectedLoai === null" class="cursor-pointer flex items-center p-4 rounded-2xl shadow-sm 
+             hover:shadow-lg hover:bg-yellow-50 transition-all duration-300
+             transform hover:-translate-y-1">
+
+        <mat-icon class="text-yellow-500 mr-4 text-2xl flex-none">format_list_bulleted</mat-icon>
+        <span class="font-semibold text-lg text-gray-700">Tất cả món</span>
+        
+      </mat-list-item>
+
+      <!-- Loại món -->
+      <mat-list-item *ngFor="let loai of loaiMonAnList" (click)="getMonAnTheoLoai(loai.MALOAIMONAN)"
+        [class.bg-yellow-100]="selectedLoai === loai.MALOAIMONAN" class="cursor-pointer flex items-center p-4 rounded-2xl shadow-sm 
+             hover:shadow-lg hover:bg-yellow-50 transition-all duration-300
+             transform hover:-translate-y-1">
+
+        <mat-icon class="text-yellow-500 mr-4 text-2xl flex-none">restaurant_menu</mat-icon>
+        <span class="font-semibold text-lg text-gray-700">{{ loai.TENLOAIMONAN }}</span>
+      </mat-list-item>
+
+    </mat-nav-list>
+  </aside>
+
+  <!-- Content -->
+  <main class="flex-1 p-4 md:p-6 overflow-y-auto" [ngStyle]="{ 'padding-bottom': gioHang.length > 0 ? '300px' : '0' }">
+    <h2 class="text-xl font-bold mb-4 text-gray-700">
+      Bàn: {{ tenBan || 'Chưa chọn bàn' }}
+    </h2>
+    <h2 class="text-xl font-bold mb-4 text-gray-700">
+      {{ tieuDe }}
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <mat-card *ngFor="let mon of monAnList" class="rounded-lg overflow-hidden hover:shadow-lg transition">
+        <img mat-card-image [src]="mon.ANH_MON_AN || 'assets/no-image.png'" alt="{{mon.TEN_MON}}"
+          class="w-full h-48 object-cover">
+        <mat-card-content class="p-3 mb-2">
+          <h3 class="font-semibold text-lg mt-4">{{ mon.TEN_MON }}</h3>
+          <p class="text-yellow-600 font-bold">{{ mon.GIA | number }} VND</p>
+          <button mat-raised-button color="primary" class="mt-3 w-full" (click)="addToGioHang(mon)">
+            🛒 Đặt Món
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </main>
+</div>
+
+<!-- 🛒 Giỏ hàng cố định, không che menu -->
+<div *ngIf="gioHang.length > 0"
+  class="fixed bottom-0 left-0 w-full bg-white shadow-xl border-t px-6 py-4 z-50 max-h-[30vh] overflow-auto">
+
+  <!-- Header -->
+  <div class="grid grid-cols-6 font-semibold border-b pb-2 text-gray-600">
+    <div class="text-center">Ảnh</div>
+    <div class="text-left">Tên món</div>
+    <div class="text-center">Số lượng</div>
+    <div class="text-right">Giá</div>
+    <div class="text-right">Thành tiền</div>
+    <div class="text-center">Xóa</div>
+  </div>
+
+  <!-- Body: cuộn nếu nhiều món -->
+  <div *ngFor="let item of gioHang" class="grid grid-cols-6 items-center py-3 border-b last:border-b-0">
+    <!-- Ảnh -->
+    <div class="flex justify-center">
+      <img [src]="item.ANH_MON_AN || '/assets/no-image.png'" alt="{{ item.TEN_MON }}"
+        class="w-12 h-12 object-cover rounded-lg shadow-sm" />
+    </div>
+
+    <!-- Tên món -->
+    <div class="truncate font-medium">{{ item.TEN_MON }}</div>
+
+    <!-- Số lượng -->
+    <div class="flex items-center justify-center gap-2">
+      <button mat-mini-fab color="primary" (click)="giamSoLuong(item)" class="!h-6 !w-6">
+        <mat-icon class="text-sm">remove</mat-icon>
+      </button>
+      <input matInput type="number" min="1" [(ngModel)]="item.soLuong" (ngModelChange)="capNhatSoLuong(item)"
+        class="w-12 text-center border rounded" />
+      <button mat-mini-fab color="primary" (click)="tangSoLuong(item)" class="!h-6 !w-6">
+        <mat-icon class="text-sm">add</mat-icon>
+      </button>
+    </div>
+
+    <!-- Giá -->
+    <div class="text-right">{{ item.GIA | number }} VND</div>
+
+    <!-- Thành tiền -->
+    <div class="text-right text-yellow-600 font-bold">
+      {{ item.GIA * item.soLuong | number }} VND
+    </div>
+
+    <!-- Xóa -->
+    <div class="text-center">
+      <button mat-icon-button color="warn" (click)="removeFromGioHang(item)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tổng cộng + Nút hành động -->
+  <div class="flex flex-col md:flex-row justify-between items-center mt-4">
+    <div class="text-lg font-bold text-gray-800">
+      Tổng cộng: <span class="text-red-600">{{ tongTien | number }} VND</span>
+    </div>
+    <div class="flex gap-3 mt-3 md:mt-0">
+      <button mat-raised-button color="primary"(click)="goiMon()">
+        <mat-icon>check</mat-icon> Gọi món
+      </button>
+      <button mat-raised-button color="warn" (click)="huyGioHang()">
+        <mat-icon>close</mat-icon> Hủy
+      </button>
+    </div>
+  </div>
+</div>
+<app-toast-message 
+  [message]="toastMessage" 
+  [type]="toastType" 
+  [show]="showToast">
+</app-toast-message>

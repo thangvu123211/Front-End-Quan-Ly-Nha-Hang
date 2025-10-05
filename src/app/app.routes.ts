@@ -24,6 +24,9 @@ import { HoaDon } from './features/admin/hoa-don/hoa-don';
 //customer
 import { GoiMonMenu } from './features/customer/goi-mon-menu/goi-mon-menu';
 
+//User
+import { XemHoaDon } from './features/user/xem-hoa-don/xem-hoa-don';
+import { TaoHoaDon } from './features/user/tao-hoa-don/tao-hoa-don';
 
 export const routes: Routes = [
   {
@@ -42,8 +45,8 @@ export const routes: Routes = [
     path: 'user',
     component: UserLayout,
     children: [
-      { path: 'home', component: HomeComponents }
-      // thêm các trang cho user ở đây
+      { path: 'XemHoaDon', component: XemHoaDon },
+      { path: 'TaoHoaDon', component: TaoHoaDon }
     ]
   },
   {

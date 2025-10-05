@@ -10,7 +10,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection(),   // 👈 bắt buộc khi dùng zone.js
     provideRouter(routes,withHashLocation()),
-    provideClientHydration(withEventReplay()),
+    // provideClientHydration(withEventReplay()),
     provideHttpClient(),
     provideAnimations()
   ]

@@ -69,34 +69,38 @@ export class LoginComponent {
     const { email, password } = this.loginForm.value;
 
     this.http.post('http://localhost:3000/auth/login', { email, matkhau: password })
-      .subscribe({
-        next: (res: any) => {
-          console.log("Login thành công:", res);
+  .subscribe({
+    next: (res: any) => {
+      console.log("Login thành công:", res);
 
-          // lưu token và thông tin user
-          localStorage.setItem('token', res.token);
-          localStorage.setItem('user', JSON.stringify(res.user));
-          localStorage.setItem('role', res.role);
+      // Nếu server không trả token cho guest thì tạo tạm token
+      const token = res.token || 'guest-token';
 
-          const role = res.role?.toLowerCase();
-          const state = { message: res.message || 'Đăng nhập thành công!', type: 'success' };
+      // Lưu thông tin vào localStorage
+      localStorage.setItem('token', token);
+      localStorage.setItem('user', JSON.stringify(res.user));
+      localStorage.setItem('role', res.role);
 
-          if (role === 'admin') {
-            this.router.navigate(['/admin'], { state });
-          } else if (role === 'user') {
-            this.router.navigate(['/user/home'], { state });
-          } else if (role === 'guest') {
-            this.router.navigate(['/account'], { state });
-          } else {
-            this.router.navigate(['/'], { state });
-          }
-        },
-        error: (err) => {
-          console.error("Lỗi login:", err);
-          this.showToast(err.error?.message || "Đăng nhập thất bại", "error");
-        }
-      });
-  }
+      const role = res.role?.toLowerCase();
+      const state = { message: res.message || 'Đăng nhập thành công!', type: 'success' };
+
+      if (role === 'admin') {
+        this.router.navigate(['/admin'], { state });
+      } else if (role === 'user') {
+        this.router.navigate(['/user/XemHoaDon'], { state });
+      } else if (role === 'guest') {
+        this.router.navigate(['/account'], { state });
+      } else {
+        this.router.navigate(['/'], { state });
+      }
+    },
+    error: (err) => {
+      console.error("Lỗi login:", err);
+      this.showToast(err.error?.message || "Đăng nhập thất bại", "error");
+    }
+  });
+}
+
 
 
 

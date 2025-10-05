@@ -1,11 +1,19 @@
-<header class="user-header">
-  <h2>User Header</h2>
-</header>
+<div class="flex h-screen bg-gray-900 text-gray-100">
+  <!-- Sidebar -->
+  <app-sidebar-user></app-sidebar-user>
 
-<main>
-  <router-outlet></router-outlet>
-</main>
+  <!-- Phần còn lại -->
+  <div class="flex flex-col flex-1">
+    <!-- Header -->
+    <header class="bg-gray-800 shadow p-4">
+      <app-header-user></app-header-user>
+    </header>
 
-<footer class="user-footer">
-  <p>User Footer</p>
-</footer>
+    <!-- Nội dung chính -->
+    <main class="flex-1 p-6 overflow-auto bg-gray-850">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer -->
+  </div>
+</div>

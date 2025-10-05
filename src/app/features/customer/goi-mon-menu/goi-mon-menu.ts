@@ -55,7 +55,7 @@ export class GoiMonMenu implements OnInit {
   constructor(private http: HttpClient, private dialog: MatDialog, private route: ActivatedRoute) { }
   /** Lấy tất cả món ăn */
   getAllMonAn() {
-    this.http.get<any>("http://localhost:3000/customer/goimon/menu")
+    this.http.get<any>("http://localhost:3000/user/taohoadon/menu")
       .subscribe(res => {
         this.monAnList = res.MonAn;
         this.selectedLoai = null;
@@ -64,7 +64,7 @@ export class GoiMonMenu implements OnInit {
 
   /** Lấy tất cả loại món ăn */
   getAllLoaiMonAn() {
-    this.http.get<any>("http://localhost:3000/customer/goimon/loaimonan")
+    this.http.get<any>("http://localhost:3000/user/taohoadon/loaimonan")
       .subscribe(res => {
         this.loaiMonAnList = res.LoaiMonAn;
       });
@@ -72,7 +72,7 @@ export class GoiMonMenu implements OnInit {
 
   /** Lấy món ăn theo loại */
   getMonAnTheoLoai(loaiId: number) {
-    this.http.get<any>(`http://localhost:3000/customer/goimon/menu/${loaiId}`)
+    this.http.get<any>(`http://localhost:3000/user/taohoadon/menu/${loaiId}`)
       .subscribe(res => {
         this.monAnList = res.MonAn;
         this.selectedLoai = loaiId;
@@ -126,7 +126,7 @@ export class GoiMonMenu implements OnInit {
     this.gioHang = [];
   }
   getBanInfo() {
-    this.http.get<any>(`http://localhost:3000/customer/goimon/getBan/${this.maBan}`)
+    this.http.get<any>(`http://localhost:3000/user/taohoadon/getBan/${this.maBan}`)
       .subscribe(res => {
         this.tenBan = res.TENBAN;
       });
@@ -147,7 +147,7 @@ export class GoiMonMenu implements OnInit {
       chiTiet: this.gioHang
     };
 
-    this.http.post<any>("http://localhost:3000/customer/goimon/goimon", body)
+    this.http.post<any>("http://localhost:3000/user/taohoadon/goimon", body)
       .subscribe({
         next: res => {
           this.showNotification(`Gọi món thành công! Mã hóa đơn: ${res.maHD}`, "success");

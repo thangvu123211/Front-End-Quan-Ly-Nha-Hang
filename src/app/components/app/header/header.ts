@@ -13,26 +13,28 @@ import { MatBadgeModule } from '@angular/material/badge';
   styleUrls: ['./header.scss']
 })
 export class HeaderComponent {
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
-  goToHome()
-  {
+  goToHome() {
     this.router.navigate(['/']);
   }
-  goToDatBan()
-  {
+  goToDatBan() {
     this.router.navigate(['/datban']);
   }
   goToUserPage() {
-  const role = localStorage.getItem('role');
+    const role = localStorage.getItem('role');
 
-  if (role === 'guest') {
-    this.router.navigate(['/account']); // khách → account
-  } else if (role === 'admin') {
-    this.router.navigate(['/admin']);   // admin → dashboard
-  } else {
-    this.router.navigate(['/login']);   // chưa login
+    if (role === 'guest') {
+      this.router.navigate(['/account']); // khách → account
+    } else if (role === 'admin') {
+      this.router.navigate(['/admin']);   // admin → dashboard
+    } else if (role === 'user') {
+      this.router.navigate(['/user/XemHoaDon']); // user → TrucBanAn
+    } else {
+      this.router.navigate(['/login']);   // chưa login
+    }
   }
+
 }
-}
+
 

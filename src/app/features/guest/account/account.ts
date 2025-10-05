@@ -32,9 +32,9 @@ export class Account {
     setTimeout(() => this.toast.show = false, 3000);
   }
   constructor(private router: Router) {
+    const token = localStorage.getItem('token');
     const user = localStorage.getItem('user');
     const role = localStorage.getItem('role');
-
     // nhận state từ navigate
     const nav = this.router.getCurrentNavigation();
     const state = nav?.extras.state as { message?: string; type?: string };
@@ -44,7 +44,7 @@ export class Account {
       setTimeout(() => this.toast.show = false, 3000);
     }
 
-    if (user && role === 'guest') {
+    if (token && user && role === 'guest') {
       const data = JSON.parse(user);
       this.email = data.email;
       this.hoten = data.hoten;
@@ -54,6 +54,7 @@ export class Account {
   }
 
   logout() {
+    localStorage.removeItem('token');
     localStorage.removeItem('user');
     localStorage.removeItem('role');
     this.router.navigate(['/login']);

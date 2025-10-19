@@ -33,7 +33,7 @@ export class UserFrofileComponents implements OnInit {
   constructor(private http: HttpClient, private dialog: MatDialog) { }
 
   load_list_user() {
-    this.http.get<any>('http://localhost:3000/admin/user/list_user').subscribe({
+    this.http.get<any>('http://localhost:3000/api/admin/list_user').subscribe({
       next: (res) => {
         // đổi đúng tên key mà API trả về
         this.user = res.user;
@@ -63,7 +63,7 @@ export class UserFrofileComponents implements OnInit {
       formData.append('anhnv', this.selectedFile);
     }
 
-    this.http.post('http://localhost:3000/admin/user/addUser', formData).subscribe({
+    this.http.post('http://localhost:3000/api/admin/addUser', formData).subscribe({
       next: (res) => {
         console.log('✅ Đã thêm user:', res);
         this.load_list_user();
@@ -117,51 +117,55 @@ export class UserFrofileComponents implements OnInit {
     this.showForm = true;
   }
   updateUser() {
-    if (!this.editingUserId) return;
+  if (!this.editingUserId) return;
 
-    const formData = new FormData();
-    formData.append('HOTEN', this.newUser.HOTEN);
-    formData.append('EMAIL', this.newUser.EMAIL);
-    formData.append('MATKHAU', this.newUser.MATKHAU);
-    formData.append('GIOITINH', this.newUser.GIOITINH);
-    formData.append('DIACHI', this.newUser.DIACHI);
-    formData.append('NGAYSINH', this.newUser.NGAYSINH);
-    formData.append('LOAINHANVIEN', this.newUser.LOAINHANVIEN);
+  const formData = new FormData();
+  formData.append('HOTEN', this.newUser.HOTEN);
+  formData.append('EMAIL', this.newUser.EMAIL);
+  formData.append('MATKHAU', this.newUser.MATKHAU);
+  formData.append('GIOITINH', this.newUser.GIOITINH);
+  formData.append('DIACHI', this.newUser.DIACHI);
+  formData.append('NGAYSINH', this.newUser.NGAYSINH);
+  formData.append('LOAINHANVIEN', this.newUser.LOAINHANVIEN);
 
-    // nếu chọn file mới thì append file
-    if (this.selectedFile) {
-      formData.append('anhnv', this.selectedFile);
-    }
-
-    this.http.put(`http://localhost:3000/admin/user/updateUser/${this.editingUserId}`, formData)
-      .subscribe({
-        next: (res) => {
-          console.log('✅ Đã cập nhật user:', res);
-          this.load_list_user();
-          this.resetForm();
-          this.editingUserId = null;
-        },
-        error: (err) => console.error('❌ Lỗi cập nhật user:', err)
-      });
+  // 🟨 Chỉ thêm file nếu có chọn file mới
+  if (this.selectedFile) {
+    formData.append('anhnv', this.selectedFile);
   }
-  deleteUser(id: number) {
-  const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-    width: '350px',
-    data: { message: 'Bạn có chắc muốn xóa nhân viên này?' }
-  });
 
-  dialogRef.afterClosed().subscribe(result => {
-    if (result) { // result = true nếu nhấn Xóa
-      this.http.delete(`http://localhost:3000/admin/user/deleteUser/${id}`).subscribe({
-        next: (res) => {
-          console.log('✅ Đã xóa:', res);
-          this.load_list_user();
-        },
-        error: (err) => console.error('❌ Lỗi xóa:', err)
-      });
-    }
-  });
+  this.http.put(`http://localhost:3000/api/admin/updateUser/${this.editingUserId}`, formData)
+    .subscribe({
+      next: (res: any) => {
+        console.log('✅ Cập nhật user thành công:', res);
+        this.load_list_user(); // reload danh sách
+        this.resetForm();
+        this.previewUrl = ''; // reset ảnh preview
+        this.selectedFile = null;
+        this.editingUserId = null;
+      },
+      error: (err) => console.error('❌ Lỗi cập nhật user:', err)
+    });
 }
+
+
+  deleteUser(id: number) {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '350px',
+      data: { message: 'Bạn có chắc muốn xóa nhân viên này?' }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) { // result = true nếu nhấn Xóa
+        this.http.delete(`http://localhost:3000/api/admin/deleteUser/${id}`).subscribe({
+          next: (res) => {
+            console.log('✅ Đã xóa:', res);
+            this.load_list_user();
+          },
+          error: (err) => console.error('❌ Lỗi xóa:', err)
+        });
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.load_list_user();

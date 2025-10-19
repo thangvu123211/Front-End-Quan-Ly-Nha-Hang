@@ -31,7 +31,7 @@ export class MonAn implements OnInit {
   constructor(private http: HttpClient, private dialog: MatDialog) { }
 
   load_list_mon_an() {
-    this.http.get<any>('http://localhost:3000/admin/MonAn/list_mon_an').subscribe({
+    this.http.get<any>('http://localhost:3000/api/admin/list_MonAn').subscribe({
       next: (res) => {
         this.MonAn = res.MonAn;
         console.log('mon_an:', this.MonAn);
@@ -40,7 +40,7 @@ export class MonAn implements OnInit {
     });
   }
   load_list_loai_mon_an() {
-    this.http.get<any>('http://localhost:3000/admin/loaimonan/list_loai_mon_an').subscribe({
+    this.http.get<any>('http://localhost:3000/api/admin/list_loai_mon_an').subscribe({
       next: (res) => {
         console.log('res API:', res);
         this.LoaiMonAn = res.loai_mon_an;
@@ -68,14 +68,14 @@ export class MonAn implements OnInit {
       formData.append('ANH_MON_AN', this.selectedFile);
     }
 
-    this.http.post('http://localhost:3000/admin/MonAn/addMonAn', formData).subscribe({
+    this.http.post('http://localhost:3000/api/admin/addMonAn', formData).subscribe({
       next: (res) => {
         console.log(' Đã thêm món ăn:', res);
         this.load_list_mon_an();
         this.resetForm();
         this.showForm = false;
       },
-      error: (err) => console.error('❌ Lỗi thêm user:', err)
+      error: (err) => console.error('❌ Lỗi thêm món ăn:', err)
     });
   }
   startEditMonAn(MonAn: any) {
@@ -105,7 +105,7 @@ export class MonAn implements OnInit {
     }
 
     this.http.put(
-      `http://localhost:3000/admin/MonAn/updateMonAn/${this.editingMonAnId}`,
+      `http://localhost:3000/api/admin/updateMonAn/${this.editingMonAnId}`,
       formData
     ).subscribe({
       next: (res) => {
@@ -126,7 +126,7 @@ export class MonAn implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) { // result = true nếu nhấn Xóa
-        this.http.delete(`http://localhost:3000/admin/MonAn/deleteMonAn/${id}`).subscribe({
+        this.http.delete(`http://localhost:3000/api/admin/deleteMonAn/${id}`).subscribe({
           next: (res) => {
             console.log('✅ Đã xóa:', res);
             this.load_list_mon_an();

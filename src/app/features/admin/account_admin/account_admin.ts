@@ -19,7 +19,7 @@ export class Account_admincomponent implements OnInit {
     this.loadAdmin();
   }
   loadAdmin() {
-    this.http.get<any>('http://localhost:3000/admin/account/info').subscribe({
+    this.http.get<any>('http://localhost:3000/api/admin/info').subscribe({
       next: (res) => {
         this.admin = res.admins[0]; // lấy admin đầu tiên
         console.log('✅ Admin:', this.admin);
@@ -49,7 +49,7 @@ export class Account_admincomponent implements OnInit {
     const formData = new FormData();
     formData.append('anhnv', this.selectedFile);
 
-    this.http.post<any>(`http://localhost:3000/admin/upload/${this.admin.MA_NV}`, formData)
+    this.http.post<any>(`http://localhost:3000/api/admin/upload/${this.admin.MA_NV}`, formData)
       .subscribe({
         next: (res) => {
           console.log('✅ Upload thành công:', res);

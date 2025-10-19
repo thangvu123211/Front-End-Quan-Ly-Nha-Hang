@@ -1,13 +1,33 @@
 <header class="flex items-center justify-between bg-gray-800 px-6 h-20 shadow">
-  <!-- Tiêu đề -->
-  <h2 class="text-xl font-bold text-gray-100">Hóa đơn</h2>
 
-  <!-- Nút thông báo -->
+
+  <!-- Nút chuông có menu dropdown -->
   <button mat-icon-button 
-          matBadge="3" 
-          matBadgeColor="warn" 
-          matBadgePosition="above after" 
+          [matMenuTriggerFor]="menu"
+          matBadge="{{notificationCount}}"
+          matBadgeColor="warn"
+          matBadgeHidden="{{notificationCount === 0}}"
+          matBadgePosition="above after"
           class="text-gray-100">
       <mat-icon>notifications</mat-icon>
   </button>
+
+  <!-- Danh sách thông báo -->
+  <mat-menu #menu="matMenu" class="w-80">
+    <ng-container *ngIf="orders.length > 0; else noOrders">
+      <ng-container *ngFor="let order of orders">
+        <button mat-menu-item>
+          🪑MAHD {{order.maHD}} Bàn {{order.tenBan}} — Tổng Tiền {{order.tongTien || 'vừa xong'}}
+        </button>
+      </ng-container>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="clearNotifications()">
+        🧹 Xóa tất cả
+      </button>
+    </ng-container>
+
+    <ng-template #noOrders>
+      <button mat-menu-item disabled>Không có bàn nào gọi món</button>
+    </ng-template>
+  </mat-menu>
 </header>

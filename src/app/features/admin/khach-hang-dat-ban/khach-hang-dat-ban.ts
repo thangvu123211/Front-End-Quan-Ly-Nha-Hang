@@ -27,7 +27,7 @@ export class KhachHangDatBan implements OnInit {
   }
 
   loadListDatBan() {
-    this.http.get<any>('http://localhost:3000/admin/quanlydatban/danh_sach_dat_ban')
+    this.http.get<any>('http://localhost:3000/api/admin/list_dat_ban')
       .subscribe({
         next: res => this.DatBan = res.DatBan,
         error: err => console.error('Lỗi lấy danh sách đặt bàn', err)
@@ -46,7 +46,7 @@ export class KhachHangDatBan implements OnInit {
     const payload = { TRANGTHAI: this.newDatBan.TRANGTHAI };
 
     this.http.put(
-      `http://localhost:3000/admin/quanlydatban/updateDatBan/${this.editingDatBanId}`,
+      `http://localhost:3000/api/admin/updateDatBan/${this.editingDatBanId}`,
       payload
     ).subscribe({
       next: res => {
@@ -67,7 +67,7 @@ export class KhachHangDatBan implements OnInit {
       });
       dialogRef.afterClosed().subscribe(result => {
         if (result) { // result = true nếu nhấn Xóa
-          this.http.delete(`http://localhost:3000/admin/quanlydatban/deleteDatBan/${id}`).subscribe({
+          this.http.delete(`http://localhost:3000/api/admin/deleteDatBan/${id}`).subscribe({
             next: (res) => {
               console.log('✅ Đã xóa:', res);
               this.loadListDatBan();

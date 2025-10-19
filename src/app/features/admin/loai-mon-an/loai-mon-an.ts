@@ -26,7 +26,7 @@ export class LoaiMonAn implements OnInit {
   constructor(private http: HttpClient, private dialog: MatDialog) { }
 
   load_list_loai_mon_an() {
-    this.http.get<any>('http://localhost:3000/admin/loaimonan/list_loai_mon_an').subscribe({
+    this.http.get<any>('http://localhost:3000/api/admin/list_loai_mon_an').subscribe({
       next: (res) => {
         this.loaimonan = res.loai_mon_an;
         console.log('loai_mon_an:', this.loaimonan);
@@ -49,7 +49,7 @@ export class LoaiMonAn implements OnInit {
       formData.append('ANHLOAIMONAN', this.selectedFile);
     }
 
-    this.http.post('http://localhost:3000/admin/loaimonan/addLoaiMonAn', formData).subscribe({
+    this.http.post('http://localhost:3000/api/admin/addLoaiMonAn', formData).subscribe({
       next: (res) => {
         console.log(' Đã thêm loại món ăn:', res);
         this.load_list_loai_mon_an();
@@ -80,7 +80,7 @@ export class LoaiMonAn implements OnInit {
       formData.append('ANHLOAIMONAN', this.selectedFile);
     }
 
-    this.http.put(`http://localhost:3000/admin/loaimonan/updateLoaiMonAn/${this.editingLoaiMonAnId}`, formData)
+    this.http.put(`http://localhost:3000/api/admin/updateLoaiMonAn/${this.editingLoaiMonAnId}`, formData)
       .subscribe({
         next: (res) => {
           console.log('đã cập nhật loại món ăn thành công', res);
@@ -98,7 +98,7 @@ export class LoaiMonAn implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) { // result = true nếu nhấn Xóa
-        this.http.delete(`http://localhost:3000/admin/loaimonan/deleteLoaiMonAn/${id}`).subscribe({
+        this.http.delete(`http://localhost:3000/api/admin/deleteLoaiMonAn/${id}`).subscribe({
           next: (res) => {
             console.log('✅ Đã xóa:', res);
             this.load_list_loai_mon_an();

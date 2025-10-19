@@ -11,6 +11,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input'; // ✅ bổ sung
 import { ActivatedRoute } from '@angular/router';
 import { ToastMessageComponent } from '../../../components/toast-message/toast-message';
+import { ChonbanDialog } from '../../../components/chonban-dialog/chonban-dialog';
 
 @Component({
   selector: 'app-tao-hoa-don',
@@ -26,8 +27,8 @@ import { ToastMessageComponent } from '../../../components/toast-message/toast-m
   templateUrl: './tao-hoa-don.html',
   styleUrl: './tao-hoa-don.scss'
 })
-export class TaoHoaDon implements OnInit{
-selectedLoai: number | null = null;
+export class TaoHoaDon implements OnInit {
+  selectedLoai: number | null = null;
   loaiMonAnList: any[] = [];
   monAnList: any[] = [];
   gioHang: any[] = [];
@@ -52,7 +53,7 @@ selectedLoai: number | null = null;
   constructor(private http: HttpClient, private dialog: MatDialog, private route: ActivatedRoute) { }
   /** Lấy tất cả món ăn */
   getAllMonAn() {
-    this.http.get<any>("http://localhost:3000/customer/goimon/menu")
+    this.http.get<any>("http://localhost:3000/api/user/thucdon")
       .subscribe(res => {
         this.monAnList = res.MonAn;
         this.selectedLoai = null;
@@ -61,15 +62,15 @@ selectedLoai: number | null = null;
 
   /** Lấy tất cả loại món ăn */
   getAllLoaiMonAn() {
-    this.http.get<any>("http://localhost:3000/customer/goimon/loaimonan")
+    this.http.get<any>("http://localhost:3000/api/user/thucdon/loai_mon_an")
       .subscribe(res => {
-        this.loaiMonAnList = res.LoaiMonAn;
+        this.loaiMonAnList = res.loai_mon_an;
       });
   }
 
   /** Lấy món ăn theo loại */
   getMonAnTheoLoai(loaiId: number) {
-    this.http.get<any>(`http://localhost:3000/customer/goimon/menu/${loaiId}`)
+    this.http.get<any>(`http://localhost:3000/api/user/thucdon/loai_mon_an/${loaiId}`)
       .subscribe(res => {
         this.monAnList = res.MonAn;
         this.selectedLoai = loaiId;
@@ -123,7 +124,7 @@ selectedLoai: number | null = null;
     this.gioHang = [];
   }
   getBanInfo() {
-    this.http.get<any>(`http://localhost:3000/customer/goimon/getBan/${this.maBan}`)
+    this.http.get<any>(`http://localhost:3000/api/user/thucdon/ban_an/${this.maBan}`)
       .subscribe(res => {
         this.tenBan = res.TENBAN;
       });
@@ -144,7 +145,7 @@ selectedLoai: number | null = null;
       chiTiet: this.gioHang
     };
 
-    this.http.post<any>("http://localhost:3000/customer/goimon/goimon", body)
+    this.http.post<any>("http://localhost:3000/api/user/thucdon/goi_mon", body)
       .subscribe({
         next: res => {
           this.showNotification(`Gọi món thành công! Mã hóa đơn: ${res.maHD}`, "success");
@@ -156,7 +157,20 @@ selectedLoai: number | null = null;
         }
       });
   }
+  openChonBan() {
+    const dialogRef = this.dialog.open(ChonbanDialog, {
+      width: '90%',
+      maxWidth: '1000px'
+    });
 
+    dialogRef.afterClosed().subscribe(selectedTable => {
+      if (selectedTable) {
+        this.maBan = selectedTable.MA_BAN;
+        this.tenBan = selectedTable.TENBAN;
+        this.showNotification(`Đã chọn bàn: ${selectedTable.TENBAN}`, 'success');
+      }
+    });
+  }
   ngOnInit() {
     this.getAllLoaiMonAn();
     this.getAllMonAn();

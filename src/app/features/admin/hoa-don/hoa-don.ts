@@ -25,7 +25,7 @@ export class HoaDon implements OnInit {
 
   // Lấy danh sách hóa đơn
   load_listHoaDon() {
-    this.http.get<any>('http://localhost:3000/admin/hoadon/ListHoaDon').subscribe({
+    this.http.get<any>('http://localhost:3000/api/admin/listHoaDon').subscribe({
       next: (res) => {
         this.HoaDon = res.HoaDon;
         console.log('Hóa Đơn:', this.HoaDon);
@@ -37,7 +37,7 @@ export class HoaDon implements OnInit {
 
   // Lấy chi tiết hóa đơn theo MA_HD
   load_chiTietHoaDon(mahd: number) {
-    this.http.get<any[]>(`http://localhost:3000/admin/hoadon/chitiethoadon/${mahd}`).subscribe({
+    this.http.get<any[]>(`http://localhost:3000/api/admin/chitiethoadon/${mahd}`).subscribe({
       next: (res) => {
         this.ChiTietHoaDon = res;
         console.log("Chi tiết hóa đơn:", this.ChiTietHoaDon);
@@ -51,7 +51,7 @@ export class HoaDon implements OnInit {
 
   // Lấy danh sách món ăn
   load_listMonAn() {
-    this.http.get<any>('http://localhost:3000/admin/hoadon/DanhSachMonAn').subscribe({
+    this.http.get<any>('http://localhost:3000/api/admin/list_MonAn').subscribe({
       next: (res) => {
         this.MonAn = res.MonAn;
         console.log('Món Ăn:', this.MonAn);
@@ -88,7 +88,7 @@ export class HoaDon implements OnInit {
     };
 
     this.http.put(
-      `http://localhost:3000/admin/hoadon/updateCTHD/${this.editingCTHD.MA_CT}`,
+      `http://localhost:3000/api/admin/updateCTHD/${this.editingCTHD.MA_CT}`,
       body
     ).subscribe({
       next: (res: any) => {
@@ -115,7 +115,7 @@ export class HoaDon implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         // Gọi API backend để xóa
-        this.http.delete(`http://localhost:3000/admin/hoadon/deleteHoaDon/${maHD}`).subscribe({
+        this.http.delete(`http://localhost:3000/api/admin/deleteHoaDon/${maHD}`).subscribe({
           next: () => {
             this.HoaDon = this.HoaDon.filter(hd => hd.MA_HD !== maHD);
           },
@@ -134,7 +134,7 @@ export class HoaDon implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.http.delete(`http://localhost:3000/admin/hoadon/deleteCTHD/${cthd.MA_CT}`)
+        this.http.delete(`http://localhost:3000/api/admin/deleteCTHD/${cthd.MA_CT}`)
           .subscribe({
             next: (res: any) => {
               console.log(`✅ Xóa CTHD #${cthd.MA_CT} thành công`);

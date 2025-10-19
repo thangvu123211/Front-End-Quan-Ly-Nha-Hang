@@ -11,6 +11,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input'; // ✅ bổ sung
 import { ActivatedRoute } from '@angular/router';
 import { ToastMessageComponent } from '../../../components/toast-message/toast-message';
+import { SocketService } from '../../../services/socket.service';
 
 @Component({
   selector: 'app-goi-mon-menu',
@@ -52,10 +53,10 @@ export class GoiMonMenu implements OnInit {
   }
 
 
-  constructor(private http: HttpClient, private dialog: MatDialog, private route: ActivatedRoute) { }
+  constructor(private http: HttpClient, private dialog: MatDialog, private route: ActivatedRoute,private socketService: SocketService) { }
   /** Lấy tất cả món ăn */
   getAllMonAn() {
-    this.http.get<any>("http://localhost:3000/user/taohoadon/menu")
+    this.http.get<any>("http://localhost:3000/api/customer/menu")
       .subscribe(res => {
         this.monAnList = res.MonAn;
         this.selectedLoai = null;
@@ -64,15 +65,15 @@ export class GoiMonMenu implements OnInit {
 
   /** Lấy tất cả loại món ăn */
   getAllLoaiMonAn() {
-    this.http.get<any>("http://localhost:3000/user/taohoadon/loaimonan")
+    this.http.get<any>("http://localhost:3000/api/customer/menu/loaimonan")
       .subscribe(res => {
-        this.loaiMonAnList = res.LoaiMonAn;
+        this.loaiMonAnList = res.loai_mon_an;
       });
   }
 
   /** Lấy món ăn theo loại */
   getMonAnTheoLoai(loaiId: number) {
-    this.http.get<any>(`http://localhost:3000/user/taohoadon/menu/${loaiId}`)
+    this.http.get<any>(`http://localhost:3000/api/customer/menu/loaimonan/${loaiId}`)
       .subscribe(res => {
         this.monAnList = res.MonAn;
         this.selectedLoai = loaiId;
@@ -126,7 +127,7 @@ export class GoiMonMenu implements OnInit {
     this.gioHang = [];
   }
   getBanInfo() {
-    this.http.get<any>(`http://localhost:3000/user/taohoadon/getBan/${this.maBan}`)
+    this.http.get<any>(`http://localhost:3000/api/customer/menu/banan/${this.maBan}`)
       .subscribe(res => {
         this.tenBan = res.TENBAN;
       });
@@ -143,14 +144,22 @@ export class GoiMonMenu implements OnInit {
 
     const body = {
       maBan: this.maBan,
+      tenBan:this.tenBan,
       tongTien: this.tongTien,
       chiTiet: this.gioHang
     };
 
-    this.http.post<any>("http://localhost:3000/user/taohoadon/goimon", body)
+    this.http.post<any>("http://localhost:3000/api/customer/menu/goimon", body)
       .subscribe({
         next: res => {
           this.showNotification(`Gọi món thành công! Mã hóa đơn: ${res.maHD}`, "success");
+            this.socketService.emitOrder({
+            maHD: res.maHD,
+            tenBan: this.tenBan,
+            tongTien: this.tongTien,
+            thoiGian: new Date(),
+            chiTiet: this.gioHang
+          });
           this.huyGioHang();
         },
         error: err => {

@@ -4,8 +4,9 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { ToastMessageComponent } from '../../../components/toast-message/toast-message'; // 🔸 Đường dẫn tới component toast
+import { ToastMessageComponent } from '../../../components/toast-message/toast-message';
 import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog';
+import { SocketService } from '../../../services/socket.service';
 
 @Component({
   selector: 'app-xem-hoa-don',
@@ -21,39 +22,40 @@ export class XemHoaDon implements OnInit {
   tongTienCT: number = 0;
   MonAn: any[] = [];
 
-  // 🔔 Biến hiển thị toast
+  // 🔔 Toast thông báo
   toastMessage = '';
   toastType: 'success' | 'warn' | 'error' = 'success';
   showToast = false;
 
-  constructor(private http: HttpClient, private dialog: MatDialog) { }
+  constructor(private http: HttpClient, private dialog: MatDialog, private socketService: SocketService) { }
 
-  // ✅ Hàm hiển thị toast
+  // ✅ Toast helper
   showToastMessage(message: string, type: 'success' | 'warn' | 'error' = 'success') {
     this.toastMessage = message;
     this.toastType = type;
     this.showToast = true;
-    setTimeout(() => this.showToast = false, 4000); // tự ẩn sau 4s
+    setTimeout(() => (this.showToast = false), 4000);
   }
 
+  // ✅ Load danh sách hóa đơn
   load_listHoaDon() {
-    this.http.get<any>('http://localhost:3000/user/hoadon/listHoaDon').subscribe({
+    this.http.get<any>('http://localhost:3000/api/user/listHoaDon').subscribe({
       next: (res) => {
         this.HoaDon = res.HoaDon;
       },
-      error: (err) => this.showToastMessage('Lỗi lấy danh sách hóa đơn ', 'error')
+      error: () => this.showToastMessage('Lỗi lấy danh sách hóa đơn', 'error')
     });
   }
 
+  // ✅ Load danh sách món ăn
   load_listMonAn() {
-    this.http.get<any>('http://localhost:3000/user/hoadon/DanhSachMonAn').subscribe({
-      next: (res) => {
-        this.MonAn = res.MonAn;
-      },
-      error: (err) => this.showToastMessage('Lỗi lấy danh sách món ăn ', 'error')
+    this.http.get<any>('http://localhost:3000/api/user/DanhSachMonAn').subscribe({
+      next: (res) => (this.MonAn = res.MonAn),
+      error: () => this.showToastMessage('Lỗi lấy danh sách món ăn', 'error')
     });
   }
 
+  // ✅ Xem chi tiết hóa đơn
   toggleChiTiet(index: number, mahd: number) {
     if (this.selectedIndex === index) {
       this.selectedIndex = null;
@@ -63,10 +65,10 @@ export class XemHoaDon implements OnInit {
     }
 
     this.selectedIndex = index;
-    this.http.get<any[]>(`http://localhost:3000/user/hoadon/chitiethoadon/${mahd}`).subscribe({
-      next: data => {
-        this.chiTietHoaDon = data.map(ct => {
-          const mon = this.MonAn.find(m => Number(m.MA_MON_AN) === Number(ct.MA_MON_AN));
+    this.http.get<any[]>(`http://localhost:3000/api/user/chitiethoadon/${mahd}`).subscribe({
+      next: (data) => {
+        this.chiTietHoaDon = data.map((ct) => {
+          const mon = this.MonAn.find((m) => Number(m.MA_MON_AN) === Number(ct.MA_MON_AN));
           return {
             ...ct,
             TEN_MON: mon ? mon.TEN_MON : 'Không xác định',
@@ -76,12 +78,13 @@ export class XemHoaDon implements OnInit {
         });
         this.tinhTongTien();
       },
-      error: err => this.showToastMessage('Lỗi khi tải chi tiết hóa đơn ', 'error')
+      error: () => this.showToastMessage('Lỗi khi tải chi tiết hóa đơn', 'error')
     });
   }
 
+  // ✅ Khi thay đổi món ăn trong chi tiết
   onMonAnChange(ct: any) {
-    const mon = this.MonAn.find(m => Number(m.MA_MON_AN) === Number(ct.MA_MON_AN));
+    const mon = this.MonAn.find((m) => Number(m.MA_MON_AN) === Number(ct.MA_MON_AN));
     if (mon) {
       ct.DON_GIA = parseFloat(mon.GIA);
       ct.TEN_MON = mon.TEN_MON;
@@ -92,74 +95,34 @@ export class XemHoaDon implements OnInit {
     }
   }
 
+  // ✅ Tính tổng tiền chi tiết hóa đơn
   tinhTongTien() {
-    this.tongTienCT = this.chiTietHoaDon.reduce(
-      (sum, item) => sum + Number(item.THANH_TIEN || 0), 0
-    );
+    this.tongTienCT = this.chiTietHoaDon.reduce((sum, item) => sum + Number(item.THANH_TIEN || 0), 0);
   }
 
+  // ✅ Cho phép chỉnh sửa chi tiết
   toggleEdit(ct: any) {
     ct.showEdit = true;
     ct.oldData = { ...ct };
   }
 
+  // ✅ Lưu thay đổi chi tiết hóa đơn
   saveCTHD(ct: any) {
     const payload = { MA_MON_AN: ct.MA_MON_AN, SO_LUONG: ct.SO_LUONG };
-    this.http.put(`http://localhost:3000/user/hoadon/updateCTHD/${ct.MA_CT}`, payload)
-      .subscribe({
-        next: (res: any) => {
-          ct.DON_GIA = res.DON_GIA;
-          ct.THANH_TIEN = res.THANH_TIEN;
-          ct.showEdit = false;
-          this.tongTienCT = res.TONG_TIEN;
-          this.load_listHoaDon();
-          this.showToastMessage('Cập nhật chi tiết thành công ', 'success');
-        },
-        error: err => this.showToastMessage(' Cập nhật thất bại', 'error')
-      });
-  }
-  xacNhanHoaDon(mahd: number) {
-    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-      width: '350px',
-      data: { message: 'Bạn có chắc muốn xác nhận hóa đơn này không?' }
+    this.http.put(`http://localhost:3000/api/user/updateCTHD/${ct.MA_CT}`, payload).subscribe({
+      next: (res: any) => {
+        ct.DON_GIA = res.DON_GIA;
+        ct.THANH_TIEN = res.THANH_TIEN;
+        ct.showEdit = false;
+        this.tongTienCT = res.TONG_TIEN;
+        this.load_listHoaDon();
+        this.showToastMessage('Cập nhật chi tiết thành công', 'success');
+      },
+      error: () => this.showToastMessage('Cập nhật thất bại', 'error')
     });
+  }
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        // Người dùng chọn “Xóa” hoặc “Đồng ý”
-        this.http.put(`http://localhost:3000/user/hoadon/xacNhanHoaDon/${mahd}`, {})
-          .subscribe({
-            next: (res: any) => {
-              const hd = this.HoaDon.find(h => h.MA_HD === mahd);
-              if (hd) hd.TRANGTHAI = 1;
-              this.showToastMessage('Xác nhận hóa đơn thành công', 'success');
-            },
-            error: (err) => {
-              console.error('Lỗi xác nhận hóa đơn:', err);
-              this.showToastMessage(' Lỗi xác nhận hóa đơn', 'error');
-            }
-          });
-      }
-    });
-  }
-  huyHoaDon(hd: any) {
-    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-      data: { message: `Bạn có chắc muốn hủy hóa đơn ${hd.MA_HD}?` },
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        this.http.put(`http://localhost:3000/user/hoadon/HuyHoaDon/${hd.MA_HD}`, {})
-          .subscribe({
-            next: (res: any) => {
-              this.showToastMessage('Hủy hóa đơn thành công', 'warn');
-              hd.TRANGTHAI = 2; // cập nhật giao diện ngay
-            },
-            error: err => this.showToastMessage('Lỗi khi hủy hóa đơn', 'error')
-          });
-      }
-    });
-  }
+  // ✅ HỦY chỉnh sửa
   cancelEdit(ct: any) {
     Object.assign(ct, ct.oldData);
     ct.showEdit = false;
@@ -167,8 +130,78 @@ export class XemHoaDon implements OnInit {
     this.showToastMessage('Đã hủy chỉnh sửa', 'warn');
   }
 
+  // ✅ XÁC NHẬN hóa đơn (CÓ LƯU NHÂN VIÊN XÁC NHẬN)
+  xacNhanHoaDon(mahd: number) {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '360px',
+      data: { message: 'Bạn có chắc muốn xác nhận hóa đơn này không?' }
+    });
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      if (!confirmed) return;
+
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      console.log('🔍 user localStorage:', user); // debug
+      const manv = user?.id; // ✅ dùng id thay vì MANV
+
+      if (!manv) {
+        this.showToastMessage('Không xác định được nhân viên xác nhận!', 'error');
+        return;
+      }
+
+      this.http.put(`http://localhost:3000/api/user/xacNhanHoaDon/${mahd}`, { manv })
+        .subscribe({
+          next: (res: any) => {
+            const hoaDon = this.HoaDon.find(h => h.MA_HD === mahd);
+            if (hoaDon) {
+              hoaDon.TRANGTHAI = 1;
+              hoaDon.MA_NV = manv;
+            }
+
+            this.showToastMessage(
+              `Hóa đơn #${mahd} được xác nhận bởi ${user.hoten}`,
+              'success'
+            );
+          },
+          error: (err) => {
+            console.error('Lỗi xác nhận hóa đơn:', err);
+            this.showToastMessage('Lỗi xác nhận hóa đơn', 'error');
+          }
+        });
+    });
+  }
+
+
+
+  // ✅ HỦY hóa đơn
+  huyHoaDon(hd: any) {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      data: { message: `Bạn có chắc muốn hủy hóa đơn ${hd.MA_HD}?` }
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.http.put(`http://localhost:3000/api/user/HuyHoaDon/${hd.MA_HD}`, {}).subscribe({
+          next: () => {
+            this.showToastMessage('Hủy hóa đơn thành công', 'warn');
+            hd.TRANGTHAI = 2;
+          },
+          error: () => this.showToastMessage('Lỗi khi hủy hóa đơn', 'error')
+        });
+      }
+    });
+  }
+
   ngOnInit(): void {
     this.load_listHoaDon();
     this.load_listMonAn();
+    this.socketService.onNewOrder((order) => {
+      this.load_listHoaDon(); // ✅ refresh danh sách hóa đơn
+    });
+
+    // // 🔔 Nếu cần, cũng nghe khi khách hàng được báo xác nhận
+    // this.socketService.onOrderConfirmed((data) => {
+    //   this.showToastMessage(`Hóa đơn #${data.mahd} đã được xác nhận!`, 'success');
+    // });
   }
 }

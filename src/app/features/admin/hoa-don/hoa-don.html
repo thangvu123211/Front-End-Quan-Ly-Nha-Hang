@@ -127,7 +127,7 @@
                             <td class="px-4 py-2 border">{{ items.NGAYLAPHOADON | date:'dd/MM/yyyy' }}</td>
                             <td class="px-4 py-2 border">{{ items.GIOTAOHOADON }}</td>
                             <td class="px-4 py-2 border text-right">{{ items.TONGTIEN | number }} VND</td>
-                            <td class="px-4 py-2 border">{{ items.MANV }}</td>
+                            <td class="px-4 py-2 border">{{ items.HOTEN || 'Chưa xác nhận' }}</td>
                             <td class="px-4 py-2 border text-center">
                                 <span *ngIf="items.TRANGTHAI == 1" class="text-green-600 font-semibold">Đã Xác
                                     Nhận</span>

@@ -27,6 +27,7 @@ import { GoiMonMenu } from './features/customer/goi-mon-menu/goi-mon-menu';
 //User
 import { XemHoaDon } from './features/user/xem-hoa-don/xem-hoa-don';
 import { TaoHoaDon } from './features/user/tao-hoa-don/tao-hoa-don';
+import { ThanhToan } from './features/user/thanh-toan/thanh-toan';
 
 export const routes: Routes = [
   {
@@ -46,7 +47,8 @@ export const routes: Routes = [
     component: UserLayout,
     children: [
       { path: 'XemHoaDon', component: XemHoaDon },
-      { path: 'TaoHoaDon', component: TaoHoaDon }
+      { path: 'TaoHoaDon', component: TaoHoaDon },
+      { path: 'ThanhToan', component: ThanhToan }
     ]
   },
   {

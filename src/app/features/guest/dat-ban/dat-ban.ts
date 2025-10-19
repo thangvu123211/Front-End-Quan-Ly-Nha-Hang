@@ -67,7 +67,7 @@ export class DatBan implements OnInit {
 }
 
   load_list_ban_an() {
-    this.http.get<any>('http://localhost:3000/guest/datban/danh_sach_ban_an').subscribe({
+    this.http.get<any>('http://localhost:3000/api/guest/danh_sach_ban_an').subscribe({
       next: (res) => {
         this.BanAn = res.BanAn;
         console.log('Ban_an:', this.BanAn);
@@ -123,7 +123,7 @@ export class DatBan implements OnInit {
           NGAYDATBAN: result.NGAYDATBAN,
           GIODATBAN: result.GIODATBAN
         };
-        this.http.post('http://localhost:3000/guest/DatBan/addDatBan', payload).subscribe({
+        this.http.post('http://localhost:3000/api/guest/addDatBan', payload).subscribe({
           next: (res: any) => {
             this.showToast('Đặt bàn thành công! Mã đặt bàn: ' + res.MADATBAN, 'success');
             this.selectedTableId = null;

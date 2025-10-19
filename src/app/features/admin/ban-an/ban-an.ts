@@ -29,7 +29,7 @@ export class BanAn implements OnInit {
   constructor(private http: HttpClient, private dialog: MatDialog) { }
 
   load_list_ban_an() {
-    this.http.get<any>('http://localhost:3000/admin/BanAn/list_ban_an').subscribe({
+    this.http.get<any>('http://localhost:3000/api/admin/list_ban_an').subscribe({
       next: (res) => {
         this.BanAn = res.BanAn;
         console.log('Ban_an:', this.BanAn);
@@ -56,7 +56,7 @@ export class BanAn implements OnInit {
       formData.append('ANH_BAN', this.selectedFile);
     }
 
-    this.http.post('http://localhost:3000/admin/BanAn/addBanAn', formData).subscribe({
+    this.http.post('http://localhost:3000/api/admin/addBanAn', formData).subscribe({
       next: (res) => {
         console.log(' Đã thêm bàn ăn:', res);
         this.load_list_ban_an();
@@ -91,7 +91,7 @@ export class BanAn implements OnInit {
     }
 
     this.http.put(
-      `http://localhost:3000/admin/BanAn/updateBanAn/${this.editingBanAnId}`,
+      `http://localhost:3000/api/admin/updateBanAn/${this.editingBanAnId}`,
       formData
     ).subscribe({
       next: (res) => {
@@ -112,7 +112,7 @@ export class BanAn implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) { // result = true nếu nhấn Xóa
-        this.http.delete(`http://localhost:3000/admin/BanAn/deleteBanAn/${id}`).subscribe({
+        this.http.delete(`http://localhost:3000/api/admin/deleteBanAn/${id}`).subscribe({
           next: (res) => {
             console.log('✅ Đã xóa:', res);
             this.load_list_ban_an();

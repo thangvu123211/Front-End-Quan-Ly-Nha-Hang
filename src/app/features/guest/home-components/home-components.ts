@@ -6,8 +6,8 @@ import { MatSliderModule } from '@angular/material/slider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
-import { HeaderComponent } from '../../../components/app/header/header';
-import { Footer } from '../../../components/app/footer/footer';
+import { HeaderComponent } from '../../../core/layouts/guest/header/header';
+import { Footer } from '../../../core/layouts/guest/footer/footer';
 
 @Component({
   selector: 'app-home-components',

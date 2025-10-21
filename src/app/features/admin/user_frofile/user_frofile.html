@@ -1,4 +1,4 @@
-<div class="relative h-96 bg-gradient-to-r from-pink-500 to-orange-400">
+<div class="relative h-96 bg-gradient-to-r from-black">
   <!-- Header content -->
   <div class="absolute top-10 left-10 z-10 text-white">
     <h1 class="text-5xl font-bold">Hello Admin</h1>
@@ -140,7 +140,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let user of user; let i = index">
+            <tr *ngFor="let user of NhanVien; let i = index">
               <td class="px-4 py-2 border">{{ i + 1 }}</td>
               <td class="px-4 py-2 border">{{ user.HOTEN }}</td>
               <td class="px-4 py-2 border">
@@ -170,3 +170,9 @@
     <hr class="my-4 border-gray-300">
   </div>
 </div>
+
+<app-toast-message 
+  [show]="toast.show" 
+  [message]="toast.message" 
+  [type]="toast.type">
+</app-toast-message>

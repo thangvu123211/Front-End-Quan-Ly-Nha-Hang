@@ -1,10 +1,8 @@
 import { Component,OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AdminFooter } from "../../../components/admin/admin-footer/admin-footer";
-import { AdminNavbar } from '../../../components/admin/admin-navbar/admin-navbar';
-import { AdminSidebar } from '../../../components/admin/admin-sidebar/admin-sidebar';
-import { HttpClient } from '@angular/common/http';
-import { MatDialog } from '@angular/material/dialog';
+import { AdminFooter } from "../../../core/layouts/admin/admin-footer/admin-footer";
+import { AdminNavbar } from '../../../core/layouts/admin/admin-navbar/admin-navbar';
+import { AdminSidebar } from '../../../core/layouts/admin/admin-sidebar/admin-sidebar';
 
 @Component({
   selector: 'app-admin-layout',
@@ -14,5 +12,9 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./admin-layout.scss']
 })
 export class AdminLayout {
-  
+ public sidebarCollapsed: boolean = false;
+
+  get sidebarWidth(): string {
+    return this.sidebarCollapsed ? '5rem' : '16rem';
+  }
 }

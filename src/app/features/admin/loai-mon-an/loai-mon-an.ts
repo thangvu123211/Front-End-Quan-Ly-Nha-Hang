@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
-import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog';
+import { ConfirmDialogComponent } from '../../../Shared/dialogs/confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-loai-mon-an',

@@ -9,6 +9,7 @@ Chart.register(...registerables);
 
 @Component({
   selector: 'app-dashboardcomponent',
+  imports:[MatIconModule],
   templateUrl: './dashboardcomponent.html',
   styleUrl: './dashboardcomponent.scss'
 })

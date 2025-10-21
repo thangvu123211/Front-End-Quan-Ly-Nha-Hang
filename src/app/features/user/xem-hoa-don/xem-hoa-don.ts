@@ -4,9 +4,9 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { ToastMessageComponent } from '../../../components/toast-message/toast-message';
-import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog';
-import { SocketService } from '../../../services/socket.service';
+import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
+import { ConfirmDialogComponent } from '../../../Shared/dialogs/confirm-dialog/confirm-dialog';
+import { SocketService } from '../../../core/services/socket.service';
 
 @Component({
   selector: 'app-xem-hoa-don',

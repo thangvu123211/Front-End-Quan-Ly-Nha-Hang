@@ -16,8 +16,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatDialog } from '@angular/material/dialog';
 
 // Import dialog
-import { BookingDialog } from '../../../components/booking-dialog/booking-dialog';
-import { ToastMessageComponent } from '../../../components/toast-message/toast-message';
+import { BookingDialog } from '../../../Shared/dialogs/booking-dialog/booking-dialog';
+import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
 
 @Component({
   selector: 'app-dat-ban',

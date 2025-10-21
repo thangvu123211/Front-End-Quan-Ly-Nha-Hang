@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { HeaderComponent } from '../../../components/app/header/header';
-import { Footer } from '../../../components/app/footer/footer';
+import { HeaderComponent } from '../../../core/layouts/guest/header/header';
+import { Footer } from '../../../core/layouts/guest/footer/footer';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
-import { ToastMessageComponent } from '../../../components/toast-message/toast-message';
+import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
 
 @Component({
   selector: 'app-account',

@@ -1,0 +1,63 @@
+<nav class="bg-gray-900 px-4 py-3">
+  <div class="flex items-center justify-between">
+    <!-- Brand -->
+    
+
+    <!-- Search -->
+    <div class="hidden md:flex ml-auto mr-4">
+      <div class="flex items-center bg-gray-800 rounded-full overflow-hidden shadow-lg">
+        <!-- Icon tìm kiếm -->
+        <span class="pl-4 text-gray-400">
+          <i class="fas fa-search"></i>
+        </span>
+
+        <!-- Ô nhập -->
+        <input type="text" placeholder="Tìm kiếm..."
+          class="bg-gray-800 text-white placeholder-gray-400 focus:outline-none px-3 py-2 w-56" />
+
+        <!-- Nút tìm -->
+        <button class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 transition-all rounded-full">
+          Tìm kiếm
+        </button>
+      </div>
+    </div>
+
+
+    <!-- User Dropdown -->
+    <!-- USER MENU -->
+    <div
+      class="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white rounded-full px-3 py-1.5 cursor-pointer transition-all"
+      [matMenuTriggerFor]="userMenu">
+      <img [src]="(adminInfo?.ANHNV ? adminInfo.ANHNV : 'assets/user.jpg')" alt="User" class="h-8 w-8 rounded-full border border-gray-600" />
+      <span class="font-semibold text-sm">{{ adminInfo?.HOTEN || 'Admin' }}</span>
+      <mat-icon class="text-gray-300 text-base leading-none">expand_more</mat-icon>
+    </div>
+
+    <!-- DROPDOWN MENU -->
+    <mat-menu #userMenu="matMenu" class="!p-0 !rounded-xl !overflow-hidden !shadow-xl !min-w-[200px]">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-gray-50 border-b border-gray-200">
+        <div class="text-gray-700 text-sm font-semibold">Xin Chào {{ adminInfo?.HOTEN || 'Admin' }}</div>
+      </div>
+
+      <!-- Menu Items -->
+      <button mat-menu-item class="!flex !items-center !gap-3 hover:!bg-gray-100 !py-2">
+        <mat-icon class="text-gray-600">person</mat-icon>
+        <span class="text-gray-800 font-medium">Trang Cá Nhân</span>
+      </button>
+
+      <button mat-menu-item class="!flex !items-center !gap-3 hover:!bg-gray-100 !py-2">
+        <mat-icon class="text-gray-600">settings</mat-icon>
+        <span class="text-gray-800 font-medium">Cài đặt</span>
+      </button>
+
+      <mat-divider></mat-divider>
+
+      <button mat-menu-item (click)="logout()" class="!flex !items-center !gap-3 hover:!bg-red-50 !py-2">
+        <mat-icon class="!text-red-500">logout</mat-icon>
+        <span class="!text-red-500 font-semibold">Đăng xuất</span>
+      </button>
+    </mat-menu>
+
+  </div>
+</nav>

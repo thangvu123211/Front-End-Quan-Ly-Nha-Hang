@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { AdminService } from '../../../core/services/admin.service';
+import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-account',
-  imports: [CommonModule],
+  standalone: true,
+  imports: [CommonModule, ToastMessageComponent,FormsModule],
   templateUrl: './account_admin.html',
   styleUrl: './account_admin.scss'
 })
@@ -13,20 +16,39 @@ export class Account_admincomponent implements OnInit {
   selectedFile: File | null = null;
   previewUrl: string | ArrayBuffer | null = null;
 
-  constructor(private http: HttpClient) { }
+  toast = {
+    show: false,
+    message: '',
+    type: 'success' as 'success' | 'warn' | 'error'
+  };
+
+  constructor(private adminService: AdminService) { }
+
+  showToast(message: string, type: 'success' | 'warn' | 'error') {
+    this.toast.show = true;
+    this.toast.message = message;
+    this.toast.type = type;
+    setTimeout(() => this.toast.show = false, 3000);
+  }
 
   ngOnInit(): void {
     this.loadAdmin();
   }
+
   loadAdmin() {
-    this.http.get<any>('http://localhost:3000/api/admin/info').subscribe({
+    const currentUser = JSON.parse(localStorage.getItem('user') || '{}'); // Lấy user đang đăng nhập
+    const userId = Number(currentUser.MA_NV); // đảm bảo kiểu number
+    this.adminService.Laythongtinadmin().subscribe({
       next: (res) => {
-        this.admin = res.admins[0]; // lấy admin đầu tiên
-        console.log('✅ Admin:', this.admin);
+        if (res.admins && res.admins.length > 0) {
+          // tìm admin có MA_NV khớp với userId
+          this.admin = res.admins.find((a: any) => a.MA_NV === userId);
+        }
       },
-      error: (err) => console.error('❌ Lỗi lấy admin:', err)
+      error: (err) => console.error(err)
     });
   }
+
   onFileSelected(event: any) {
     const file = event.target.files[0];
     if (file) {
@@ -43,30 +65,42 @@ export class Account_admincomponent implements OnInit {
       this.onUpload();
     }
   }
+
   onUpload() {
     if (!this.selectedFile || !this.admin) return;
 
-    const formData = new FormData();
-    formData.append('anhnv', this.selectedFile);
-
-    this.http.post<any>(`http://localhost:3000/api/admin/upload/${this.admin.MA_NV}`, formData)
+    this.adminService.uploadAvatar(this.admin.MA_NV, this.selectedFile)
       .subscribe({
         next: (res) => {
-          console.log('✅ Upload thành công:', res);
+          this.showToast(res.error || 'Cập nhật ảnh đại diện thành công', 'success');
 
           // Cập nhật URL mới trên server
           this.admin.ANHNV = res.url;
 
           // KHÔNG xoá previewUrl, cứ để base64 hiển thị cho tới khi user reload
-          // Nếu muốn chuyển sang ảnh thực của server:
-          // this.previewUrl = res.url;
-
           this.selectedFile = null;
         },
-        error: (err) => console.error('❌ Lỗi upload ảnh:', err)
+        error: (err) => {
+          this.showToast('Tải ảnh lên thất bại, vui lòng thử lại.', 'error');
+        }
       });
   }
 
-  // 👉 Hàm xóa ảnh
-  
+  updateAccountAdmin() {
+  if (!this.admin) return;
+
+  const userData = {
+    HOTEN: this.admin.HOTEN,
+    DIACHI: this.admin.DIACHI,
+    EMAIL: this.admin.EMAIL,
+    MATKHAU: this.admin.MATKHAU
+  };
+
+  this.adminService.CapNhatAdmin(this.admin.MA_NV, userData).subscribe({
+    next: (res) => this.showToast(res.message || 'Cập nhật thành công', 'success'),
+    error: (err) => 
+      this.showToast('Cập nhật thất bại', 'error'),
+  });
+}
+
 }

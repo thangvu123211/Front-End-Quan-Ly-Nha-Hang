@@ -4,7 +4,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ViewChild, ElementRef } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog';
+import { ConfirmDialogComponent } from '../../../Shared/dialogs/confirm-dialog/confirm-dialog';
+import { AdminMonAnService } from '../../../core/services/admin-MonAn.service';
 
 @Component({
   selector: 'app-mon-an',
@@ -28,17 +29,16 @@ export class MonAn implements OnInit {
   editingMonAnId: number | null = null; // ID user đang sửa
   @ViewChild('fileInput') fileInput!: ElementRef;
 
-  constructor(private http: HttpClient, private dialog: MatDialog) { }
+  constructor(private http: HttpClient, private dialog: MatDialog,private adminMonAnService: AdminMonAnService ) { }
 
   load_list_mon_an() {
-    this.http.get<any>('http://localhost:3000/api/admin/list_MonAn').subscribe({
+   this.adminMonAnService.load_list_mon_an().subscribe({
       next: (res) => {
         this.MonAn = res.MonAn;
-        console.log('mon_an:', this.MonAn);
       },
-      error: (err) => console.error('lỗi lấy mon_an', err)
     });
   }
+
   load_list_loai_mon_an() {
     this.http.get<any>('http://localhost:3000/api/admin/list_loai_mon_an').subscribe({
       next: (res) => {

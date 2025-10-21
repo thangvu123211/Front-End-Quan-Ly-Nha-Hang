@@ -3,18 +3,32 @@ import { Router } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import e from 'express';
+import { AuthService } from '../../core/services/auth.service';
+import { ToastMessageComponent } from '../../Shared/toasts_message/toast-message/toast-message';
+
 @Component({
   selector: 'app-register',
-  imports: [CommonModule, ReactiveFormsModule, MatIconModule, MatButtonModule],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, MatIconModule, MatButtonModule, ToastMessageComponent],
   templateUrl: './register.html',
-  styleUrl: './register.scss'
+  styleUrls: ['./register.scss']
 })
 export class Register {
   registerForm: FormGroup;
-  constructor(private fb: FormBuilder, private router: Router, private http: HttpClient) {
+
+  // ✅ Biến toast (giống login)
+  toast = {
+    show: false,
+    message: '',
+    type: 'success' as 'success' | 'warn' | 'error'
+  };
+
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private authService: AuthService
+  ) {
     this.registerForm = this.fb.group({
       hoten: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
@@ -24,43 +38,68 @@ export class Register {
     }, { validators: this.passwordMatchValidator });
   }
 
-    passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
-  const password = control.get('matkhau');
-  const confirm = control.get('confirmMatkhau');
+  passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+    const password = control.get('matkhau');
+    const confirm = control.get('confirmMatkhau');
 
-  if (password && confirm && password.value !== confirm.value) {
-    confirm.setErrors({ notMatched: true }); // gán lỗi cho confirm
-    return { notMatched: true };             // vẫn trả lỗi cho FormGroup
-  } else {
-    confirm?.setErrors(null);               // xóa lỗi khi khớp
-    return null;
+    if (password && confirm && password.value !== confirm.value) {
+      confirm.setErrors({ notMatched: true });
+      return { notMatched: true };
+    } else {
+      confirm?.setErrors(null);
+      return null;
+    }
   }
-}
 
+  showToast(message: string, type: 'success' | 'warn' | 'error') {
+    this.toast = { show: true, message, type };
+    setTimeout(() => this.toast.show = false, 3000); // ẩn sau 3s
+  }
 
-    onSubmit() {
-      if (this.registerForm.valid) {
-        const { hoten, email, sdt, matkhau } = this.registerForm.value;
-        this.http.post('http://localhost:3000/auth/register', {
-          hoten, email, sdt, matkhau, confirmMatkhau: matkhau,
-        }).subscribe({
-          next: (res: any) => {
-            alert(res.message);
-            this.router.navigate(['/login']);
-          },
-          error: (err) => {
-            console.error(err);
-            alert(err.error?.message || 'Đăng Kí Thất Bại');
-          }
-        });
-      } else {
-        alert('Form Chưa Hợp Lệ');
+  onSubmit() {
+    if (this.registerForm.invalid) {
+      // Kiểm tra từng trường
+      const controls = this.registerForm.controls;
+
+      if (controls['hoten'].invalid) {
+        this.showToast('Họ tên không được để trống và chỉ chứa chữ cái!', 'warn');
+        return;
+      }
+
+      if (controls['email'].invalid) {
+        this.showToast('Email không hợp lệ! Ví dụ: example@gmail.com', 'warn');
+        return;
+      }
+      if (controls['matkhau'].invalid) {
+        this.showToast('Mật khẩu tối thiểu 6 ký tự, gồm chữ hoa, thường, số và ký tự đặc biệt!', 'warn');
+        return;
+      }
+      if (controls['confirmMatkhau'].invalid ||
+        controls['matkhau'].value !== controls['confirmMatkhau'].value) {
+        this.showToast('Mật khẩu xác nhận không khớp!', 'warn');
+        return;
+      }
+      if (controls['sdt'].invalid) {
+        this.showToast('Số điện thoại phải gồm 10-11 số, bắt đầu bằng 0!', 'warn');
+        return;
       }
     }
 
+    const { hoten, email, sdt, matkhau } = this.registerForm.value;
 
-    goToLogin() {
-      console.log("Chuyển về trang login"); // ví dụ thêm logic
-      this.router.navigate(['/login']);
-    }
+    this.authService.register({ hoten, email, sdt, matkhau }).subscribe({
+      next: (res) => {
+        this.showToast(res.message || 'Đăng ký thành công!', 'success');
+        setTimeout(() => this.router.navigate(['/login']), 1000);
+      },
+      error: (err) => {
+        console.error(err);
+        this.showToast(err.error?.message || 'Đăng ký thất bại!', 'error');
+      }
+    });
   }
+
+  goToLogin() {
+    this.router.navigate(['/login']);
+  }
+}

@@ -6,8 +6,8 @@ import { MatSliderModule } from '@angular/material/slider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
-import { SidebarUser } from '../../../components/user/sidebar-user/sidebar-user';
-import { HeaderUser } from '../../../components/user/header-user/header-user';
+import { SidebarUser } from '../../../core/layouts/user/sidebar-user/sidebar-user';
+import { HeaderUser } from '../../../core/layouts/user/header-user/header-user';
 @Component({
   selector: 'app-user-layout',
   standalone: true,

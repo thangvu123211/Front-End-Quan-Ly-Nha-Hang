@@ -6,8 +6,7 @@ import {MatSliderModule} from '@angular/material/slider';
 import {MatIconModule} from '@angular/material/icon';
 import { MatBadgeModule } from '@angular/material/badge';
 import { ReactiveFormsModule } from '@angular/forms';
-import { BrowserModule } from '@angular/platform-browser';
-
+import { BrowserModule } from '@angular/platform-browser'
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet,
@@ -17,7 +16,7 @@ import { BrowserModule } from '@angular/platform-browser';
     MatIconModule,
     MatBadgeModule,
     ReactiveFormsModule,
-    RouterModule],
+    RouterModule,],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   template: `<router-outlet></router-outlet>`

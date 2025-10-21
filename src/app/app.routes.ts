@@ -28,6 +28,7 @@ import { GoiMonMenu } from './features/customer/goi-mon-menu/goi-mon-menu';
 import { XemHoaDon } from './features/user/xem-hoa-don/xem-hoa-don';
 import { TaoHoaDon } from './features/user/tao-hoa-don/tao-hoa-don';
 import { ThanhToan } from './features/user/thanh-toan/thanh-toan';
+import { DashboardUser } from './features/user/dashboard-user/dashboard-user';
 
 export const routes: Routes = [
   {
@@ -46,6 +47,8 @@ export const routes: Routes = [
     path: 'user',
     component: UserLayout,
     children: [
+      { path: '', component: DashboardUser },
+      { path: 'DashBoardUser', component: DashboardUser },
       { path: 'XemHoaDon', component: XemHoaDon },
       { path: 'TaoHoaDon', component: TaoHoaDon },
       { path: 'ThanhToan', component: ThanhToan }
@@ -57,7 +60,6 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'goimon/menu', pathMatch: 'full' },
       { path: 'goimon/menu', component: GoiMonMenu }
-      // thêm các trang cho user ở đây
     ]
   },
   {

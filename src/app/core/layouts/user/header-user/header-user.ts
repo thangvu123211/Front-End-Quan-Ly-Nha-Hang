@@ -7,6 +7,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { io } from 'socket.io-client';
 import { MatDivider } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-header-user',
@@ -20,7 +21,7 @@ export class HeaderUser implements OnInit {
   private socket = io('http://localhost:3000');
   orders: any[] = []; // Danh sách bàn đã gọi món
 
-  constructor(private snackBar: MatSnackBar) {}
+  constructor(private snackBar: MatSnackBar , private authService : AuthService) {}
 
   ngOnInit(): void {
     // Nhận sự kiện "newOrder" từ server
@@ -38,5 +39,9 @@ export class HeaderUser implements OnInit {
 
   get notificationCount() {
     return this.orders.length;
+  }
+
+  logout(){
+    this.authService.logout();
   }
 }

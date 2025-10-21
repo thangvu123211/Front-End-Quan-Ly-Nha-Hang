@@ -29,10 +29,4 @@ export class SidebarUser {
     this.email = data.email;
   }
 
-  logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    localStorage.removeItem('role');
-    this.router.navigate(['/login']);
-  }
 }

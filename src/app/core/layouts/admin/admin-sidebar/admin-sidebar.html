@@ -1,0 +1,44 @@
+<nav [ngClass]="collapsed ? 'w-20' : 'w-64'"
+  class="flex flex-col bg-gray-900 text-gray-200 shadow-xl h-screen fixed top-0 left-0 z-40 transition-all duration-100">
+  <!-- HEADER -->
+  <div class="relative flex items-center justify-center py-6 border-b border-gray-700">
+    <a routerLink="['/home']">
+      <img *ngIf="!collapsed" src="../../../../assets/footermoi.png" class="h-[120px] w-auto" alt="Logo"/>
+    </a>
+    
+
+    <!-- Nút thu/mở nhô ra ngoài -->
+    <button (click)="toggleSidebar()"
+      class="absolute -right-3 top-1/2 transform -translate-y-1/2 w-11 h-11 bg-white text-gray-700 rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 hover:scale-105 transition-all duration-200">
+      <mat-icon class="text-base">{{ collapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+    </button>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="flex-1 overflow-y-auto px-2 py-5">
+    <ul class="space-y-2">
+      <li *ngFor="let item of menuItems">
+        <a [routerLink]="[item.link]" routerLinkActive="active-link" matTooltip="{{ collapsed ? item.text : '' }}"
+          matTooltipPosition="right"
+          class="flex items-center gap-3 px-3 py-2 rounded-full text-gray-300 hover:bg-gray-800 hover:text-white transition-all duration-100 ease-in-out">
+          <!-- ICON luôn hiển thị -->
+          <mat-icon class="flex-shrink-0">{{ item.icon }}</mat-icon>
+
+          <!-- CHỮ ẩn/mở -->
+          <span class="overflow-hidden transition-all duration-100 whitespace-nowrap" [ngStyle]="{
+        width: collapsed ? '0px' : 'auto',
+        opacity: collapsed ? 0 : 1
+          }">
+            {{ item.text }}
+          </span>
+        </a>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="px-4 py-3 border-t border-gray-700 text-sm text-gray-400 text-center">
+    © 2025 FRESH FOOD
+  </div>
+</nav>

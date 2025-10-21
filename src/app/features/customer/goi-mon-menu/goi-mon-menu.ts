@@ -10,8 +10,8 @@ import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input'; // ✅ bổ sung
 import { ActivatedRoute } from '@angular/router';
-import { ToastMessageComponent } from '../../../components/toast-message/toast-message';
-import { SocketService } from '../../../services/socket.service';
+import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
+import { SocketService } from '../../../core/services/socket.service';
 
 @Component({
   selector: 'app-goi-mon-menu',

@@ -4,8 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
-import { ToastMessageComponent } from '../../../components/toast-message/toast-message';
-import { Phuongthucthanhtoan } from '../../../components/phuongthucthanhtoan/phuongthucthanhtoan';
+import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
+import { Phuongthucthanhtoan } from '../../../Shared/dialogs/phuongthucthanhtoan/phuongthucthanhtoan';
 
 @Component({
   selector: 'app-thanh-toan',

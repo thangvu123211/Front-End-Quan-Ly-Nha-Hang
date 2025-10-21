@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from '../../../components/app/header/header';
-import { Footer } from '../../../components/app/footer/footer';
+import { HeaderComponent } from '../../../core/layouts/guest/header/header';
+import { Footer } from '../../../core/layouts/guest/footer/footer';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';

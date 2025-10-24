@@ -5,7 +5,7 @@ import { MatIcon } from '@angular/material/icon';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
-import { Phuongthucthanhtoan } from '../../../Shared/dialogs/phuongthucthanhtoan/phuongthucthanhtoan';
+import { Phuongthucthanhtoan } from '../../../features/user/dialogs/phuongthucthanhtoan/phuongthucthanhtoan';
 
 @Component({
   selector: 'app-thanh-toan',

@@ -11,7 +11,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input'; // ✅ bổ sung
 import { ActivatedRoute } from '@angular/router';
 import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
-import { ChonbanDialog } from '../../../Shared/dialogs/chonban-dialog/chonban-dialog';
+import { ChonbanDialog } from '../../../features/user/dialogs/chonban-dialog/chonban-dialog';
 
 @Component({
   selector: 'app-tao-hoa-don',

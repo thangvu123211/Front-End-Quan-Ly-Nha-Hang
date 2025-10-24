@@ -29,6 +29,9 @@ import { XemHoaDon } from './features/user/xem-hoa-don/xem-hoa-don';
 import { TaoHoaDon } from './features/user/tao-hoa-don/tao-hoa-don';
 import { ThanhToan } from './features/user/thanh-toan/thanh-toan';
 import { DashboardUser } from './features/user/dashboard-user/dashboard-user';
+import { Blog } from './features/guest/blog/blog';
+import { Menu } from './features/guest/menu/menu';
+import { LienHe } from './features/guest/lien-he/lien-he';
 
 export const routes: Routes = [
   {
@@ -40,7 +43,10 @@ export const routes: Routes = [
       { path: 'login', component: LoginComponent },
       { path: 'register', component: Register },
       { path: 'account', component: Account },
-      { path: 'datban', component: DatBan }
+      { path: 'datban', component: DatBan },
+      { path: 'blog', component: Blog },
+      { path: 'thucdon', component: Menu },
+      { path:'lienhe', component:LienHe}
     ]
   },
   {

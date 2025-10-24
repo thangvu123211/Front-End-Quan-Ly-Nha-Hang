@@ -1,0 +1,53 @@
+<div class="flex bg-orange-50 text-gray-800 overflow-hidden flex-col min-h-screen pt-20">
+  <!-- 🔹 Thanh danh mục món ăn -->
+  <div
+    class="bg-orange-100 shadow-md border-b border-orange-200 p-4 flex gap-3 overflow-x-auto whitespace-nowrap justify-start">
+    <button (click)="getAllMonAn()" [class.bg-yellow-400]="selectedLoai === null"
+      class="flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-200 hover:bg-orange-300 transition-all duration-200 font-semibold">
+      <mat-icon class="text-yellow-500">format_list_bulleted</mat-icon>
+      <span>Tất cả món</span>
+    </button>
+
+    <button *ngFor="let loai of loaiMonAnList" (click)="getMonAnTheoLoai(loai.MALOAIMONAN)"
+      [class.bg-yellow-400]="selectedLoai === loai.MALOAIMONAN"
+      class="flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-200 hover:bg-orange-300 transition-all duration-200 font-semibold">
+      <mat-icon class="text-yellow-500">restaurant_menu</mat-icon>
+      <span>{{ loai.TENLOAIMONAN }}</span>
+    </button>
+  </div>
+
+  <!-- 🔹 Nội dung chính -->
+  <div class="flex-1 flex overflow-hidden">
+    <main class="flex-1 p-6 overflow-y-auto transition-all duration-300"
+      [ngStyle]="{
+        'margin-right': gioHang.length > 0 ? '26%' : '0',
+        'padding-right': gioHang.length > 0 ? '1.5rem' : '0'
+      }">
+
+      <div class="flex justify-between items-center mb-6 pr-4">
+        <h2 class="text-2xl font-bold text-yellow-600 pr-6">{{ tieuDe }}</h2>
+      </div>
+
+      <!-- Danh sách món ăn -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <mat-card *ngFor="let mon of monAnList"
+          class="rounded-xl overflow-hidden shadow-lg hover:scale-[1.03] transition-transform duration-200">
+          <img mat-card-image [src]="mon.ANH_MON_AN || 'assets/no-image.png'" alt="{{ mon.TEN_MON }}"
+            class="w-full h-40 object-cover rounded-t-xl" />
+          <mat-card-content class="p-4 bg-gray-50 text-gray-800">
+            <h3 class="font-semibold text-lg text-gray-900 mb-2 mt-2">
+              {{ mon.TEN_MON }}
+            </h3>
+            <p class="text-yellow-600 font-bold mb-3">
+              {{ mon.GIA | number }} VND
+            </p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </main>
+  </div>
+
+  <!-- 🧃 Toast -->
+  <app-toast-message [message]="toastMessage" [type]="toastType" [show]="showToast"
+    class="fixed bottom-5 right-5 z-[9999]"></app-toast-message>
+</div>

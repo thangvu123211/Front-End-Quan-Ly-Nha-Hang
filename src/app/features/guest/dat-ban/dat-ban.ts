@@ -16,7 +16,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatDialog } from '@angular/material/dialog';
 
 // Import dialog
-import { BookingDialog } from '../../../Shared/dialogs/booking-dialog/booking-dialog';
+import { BookingDialog } from '../../../features/guest/dialogs/booking-dialog/booking-dialog';
 import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
 
 @Component({

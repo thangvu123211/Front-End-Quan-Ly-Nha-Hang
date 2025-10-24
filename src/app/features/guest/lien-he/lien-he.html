@@ -1,0 +1,71 @@
+<section class="max-w-6xl mx-auto px-6 py-16 space-y-16">
+  <!-- 🔹 Phần giới thiệu nhà hàng -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+    <!-- Ảnh nhà hàng -->
+    <div class="relative">
+      <img src="assets/anhnhahang2.png" alt="Nhà hàng" class="rounded-2xl shadow-lg w-full h-72 object-cover">
+    </div>
+
+    <!-- Thông tin nhà hàng -->
+    <div class="space-y-4 text-gray-700 leading-relaxed">
+      <h2 class="text-3xl font-bold text-gray-900">Nhà Hàng Gourmet Delight</h2>
+      <p>
+        Chúng tôi cung cấp các món ăn tinh tế, nguyên liệu tươi sạch và dịch vụ thân thiện. Mỗi món ăn được chế biến
+        với sự chăm chút tối đa để mang đến trải nghiệm ẩm thực tuyệt vời cho khách hàng.
+      </p>
+      <p>
+        Địa chỉ: 123 Đường Ẩm Thực, Quận 1, TP. HCM<br>
+        Điện thoại: 0912 345 678<br>
+        Email: info@gourmetdelight.vn<br>
+        Giờ mở cửa: 08:00 - 22:00
+      </p>
+    </div>
+  </div>
+
+  <!-- 🔹 Phần liên hệ: Form + Map -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+    <!-- Form liên hệ -->
+    <div class="bg-gray-50 p-8 rounded-2xl shadow-lg">
+      <h3 class="text-2xl font-bold mb-6 text-gray-800">Gửi Thông Tin Cho Chúng Tôi</h3>
+      <form class="space-y-4">
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1" for="name">Họ và tên</label>
+          <input type="text" id="name" placeholder="Nguyễn Văn A"
+            class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1" for="email">Email</label>
+          <input type="email" id="email" placeholder="email@example.com"
+            class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1" for="phone">Số điện thoại</label>
+          <input type="tel" id="phone" placeholder="0912345678"
+            class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1" for="message">Nội dung</label>
+          <textarea id="message" rows="5" placeholder="Nhập nội dung liên hệ..."
+            class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400"></textarea>
+        </div>
+
+        <button type="submit"
+          class="bg-yellow-400 text-gray-900 font-semibold w-full py-3 rounded-full hover:bg-yellow-500 transition-all">
+          Gửi Liên Hệ
+        </button>
+      </form>
+    </div>
+
+    <!-- Google Map -->
+    <div class="w-full h-80 rounded-2xl overflow-hidden shadow-lg">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.1234567890!2d106.123456!3d10.123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752e123456789%3A0x123456abcdef!2zTmjDqiBOaMOqIEjhu41jIEjhu41j!5e0!3m2!1sen!2s!4v1698090000000!5m2!1sen!2s"
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>

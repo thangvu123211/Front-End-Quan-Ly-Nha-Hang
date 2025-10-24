@@ -1,0 +1,27 @@
+mat-card {
+  background-color: #fef3c7 !important; /* nền nhạt, hài hòa */
+  color: #1f2937 !important; /* chữ xám đậm */
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  border-radius: 0.75rem;
+}
+
+mat-card:hover {
+  background-color: #fde68a !important; /* nhấn hover sáng hơn */
+  transform: scale(1.03);
+}
+
+.btn-dat-mon {
+  width: 100%;
+  margin-top: 0.75rem;
+  background-color: #f59e0b; /* vàng nhạt */
+  color: #1f2937; /* chữ xám đậm */
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+  transition: all 0.25s ease-in-out;
+}
+
+.btn-dat-mon:hover {
+  background-color: #d97706; /* vàng đậm khi hover */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}

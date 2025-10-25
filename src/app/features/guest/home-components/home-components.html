@@ -1,249 +1,196 @@
+DB_URL=postgres://postgres:123456@localhost:5432/quan_ly_nha_hang?sslmode=disable
 <div class="relative w-full h-screen ">
-<img src="assets/banner9.jpg" alt="Banner" class="w-full h-full object-cover opacity-90">
+    <!-- Ảnh banner -->
+    <img [src]="images[currentIndex]" alt="Banner"
+        class="absolute inset-0 w-full h-full object-cover brightness-90 transition-opacity duration-1000 ease-in-out" />
 
+    <!-- Overlay mờ để chữ nổi hơn -->
+    <div class="absolute inset-0 bg-black/30"></div>
+
+    <!-- Nội dung trung tâm -->
     <div class="absolute inset-0 flex flex-col justify-center items-center text-center text-white px-6">
-        <h1 class="text-5xl font-bold mb-4">SWEET TREATS,</h1>
-        <p class="text-lg mb-6">PERFECT EATS</p>
-        <button class="bg-[#8b3a2b] text-white px-6 py-3 rounded-md hover:bg-[#c69c6d] transition font-sansbold" [routerLink]="['/datban']">
+        <h1 class="text-6xl md:text-7xl font-serif font-bold mb-4 drop-shadow-lg tracking-wide">
+            SWEET TREATS,
+        </h1>
+        <p class="text-2xl md:text-3xl mb-8 font-light tracking-wider">PERFECT EATS</p>
+        <button
+            class="bg-[#8b3a2b] text-white px-8 py-4 rounded-full hover:bg-[#c69c6d] transition-all duration-300 shadow-lg hover:scale-105"
+            [routerLink]="['/datban']">
             Đặt Bàn Ngay
         </button>
     </div>
-    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex gap-6">
-        <div
-            class="w-8 h-8 bg-[#c69c6d] flex justify-center items-center text-white text-1xl font-bold rounded-full cursor-pointer hover:scale-110 transition-transform">
-            1
-        </div>
-        <div
-            class="w-8 h-8 bg-[#c69c6d] flex justify-center items-center text-white text-1xl font-bold rounded-full cursor-pointer hover:scale-110 transition-transform">
-            2
-        </div>
-        <div
-            class="w-8 h-8 bg-[#c69c6d] flex justify-center items-center text-white text-1xl font-bold rounded-full cursor-pointer hover:scale-110 transition-transform">
-            3
+
+    <!-- Nút điều hướng ảnh -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex gap-4">
+        <div *ngFor="let img of images; let i = index" (click)="goToSlide(i)"
+            class="w-10 h-10 flex justify-center items-center text-white font-bold rounded-full cursor-pointer transition-transform duration-200"
+            [ngStyle]="{
+        backgroundColor: i === currentIndex ? '#c69c6d' : '#8b3a2b',
+        transform: i === currentIndex ? 'scale(1.25)' : 'scale(1)'
+      }">
+            {{ i + 1 }}
         </div>
     </div>
-</div> 
+</div>
 
 
-<section class="products py-10 bg-gray-50 my-6">
-    <h2 class="text-4xl font-serif italic font-bold text-center mb-8">Những Món Ăn Ngon</h2>
 
-    <!-- Hàng 1 -->
-    <div class="flex justify-center gap-8 flex-wrap mb-12 my-12"> <!-- mb-12 tạo khoảng cách với hàng dưới -->
-        <!-- Card 1 -->
-        <div class="w-60 bg-white rounded-xl shadow-lg overflow-hidden">
-            <img src="assets/MonAn/Monan1.jfif" alt="Whole Grain Bread" class="w-full h-40 object-cover">
-            <div class="p-4 text-center">
-                <h3 class="text-lg font-semibold mb-2">Whole Grain Bread</h3>
-                <p class="text-orange-600 font-bold mb-4">200.000 VND</p>
-                <div class="flex justify-between">
-                    <button class="bg-gray-200 px-3 py-1 rounded-lg">i</button>
-                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded-lg">Add</button>
-                </div>
-            </div>
-        </div>
-        <!-- Card 2 -->
-        <div class="w-60 bg-white rounded-xl shadow-lg overflow-hidden">
-            <img src="assets/MonAn/monan2.jpg" alt="Whole Grain Bread" class="w-full h-40 object-cover">
-            <div class="p-4 text-center">
-                <h3 class="text-lg font-semibold mb-2">Whole Grain Bread</h3>
-                <p class="text-orange-600 font-bold mb-4">200.000 VND</p>
-                <div class="flex justify-between">
-                    <button class="bg-gray-200 px-3 py-1 rounded-lg">i</button>
-                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded-lg">Add</button>
-                </div>
-            </div>
-        </div>
-        <!-- Card 3 -->
-        <div class="w-60 bg-white rounded-xl shadow-lg overflow-hidden">
-            <img src="assets/MonAn/monan3.jpg" alt="Whole Grain Bread" class="w-full h-40 object-cover">
-            <div class="p-4 text-center">
-                <h3 class="text-lg font-semibold mb-2">Whole Grain Bread</h3>
-                <p class="text-orange-600 font-bold mb-4">200.000 VND</p>
-                <div class="flex justify-between">
-                    <button class="bg-gray-200 px-3 py-1 rounded-lg">i</button>
-                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded-lg">Add</button>
-                </div>
-            </div>
-        </div>
-        <!-- Card 4 -->
-        <div class="w-60 bg-white rounded-xl shadow-lg overflow-hidden">
-            <img src="assets/MonAn/monan4.jpg" alt="Whole Grain Bread" class="w-full h-40 object-cover">
-            <div class="p-4 text-center">
-                <h3 class="text-lg font-semibold mb-2">Whole Grain Bread</h3>
-                <p class="text-orange-600 font-bold mb-4">200.000 VND</p>
-                <div class="flex justify-between">
-                    <button class="bg-gray-200 px-3 py-1 rounded-lg">i</button>
-                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded-lg">Add</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Hàng 2 -->
-    <div class="flex justify-center gap-8 flex-wrap"> <!-- gap-8 tạo khoảng cách giữa các thẻ trong hàng -->
-        <!-- Card 5 -->
-        <div class="w-60 bg-white rounded-xl shadow-lg overflow-hidden">
-            <img src="assets/MonAn/MONAN5.jpg" alt="Delicious Pizza" class="w-full h-40 object-cover">
-            <div class="p-4 text-center">
-                <h3 class="text-lg font-semibold mb-2">Delicious Pizza</h3>
-                <p class="text-orange-600 font-bold mb-4">200.000 VND</p>
-                <div class="flex justify-between">
-                    <button class="bg-gray-200 px-3 py-1 rounded-lg">i</button>
-                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded-lg">Add</button>
-                </div>
-            </div>
-        </div>
-        <!-- Card 6 -->
-        <div class="w-60 bg-white rounded-xl shadow-lg overflow-hidden">
-            <img src="assets/MonAn/MONAN6.webp" alt="Tasty Burger" class="w-full h-40 object-cover">
-            <div class="p-4 text-center">
-                <h3 class="text-lg font-semibold mb-2">Tasty Burger</h3>
-                <p class="text-orange-600 font-bold mb-4">200.000 VND</p>
-                <div class="flex justify-between">
-                    <button class="bg-gray-200 px-3 py-1 rounded-lg">i</button>
-                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded-lg">Add</button>
-                </div>
-            </div>
-        </div>
-        <!-- Card 7 -->
-        <div class="w-60 bg-white rounded-xl shadow-lg overflow-hidden">
-            <img src="assets/MonAn/MONAN7.jpg" alt="Fresh Salad" class="w-full h-40 object-cover">
-            <div class="p-4 text-center">
-                <h3 class="text-lg font-semibold mb-2">Fresh Salad</h3>
-                <p class="text-orange-600 font-bold mb-4">200.000 VND</p>
-                <div class="flex justify-between">
-                    <button class="bg-gray-200 px-3 py-1 rounded-lg">i</button>
-                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded-lg">Add</button>
-                </div>
-            </div>
-        </div>
-        <!-- Card 8 -->
-        <div class="w-60 bg-white rounded-xl shadow-lg overflow-hidden">
-            <img src="assets/MonAn/MONAN8.jpg" alt="Chocolate Cake" class="w-full h-40 object-cover">
-            <div class="p-4 text-center">
-                <h3 class="text-lg font-semibold mb-2">Chocolate Cake</h3>
-                <p class="text-orange-600 font-bold mb-4">200.000 VND</p>
-                <div class="flex justify-between">
-                    <button class="bg-gray-200 px-3 py-1 rounded-lg">i</button>
-                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-1 rounded-lg">Add</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="relative w-full h-[300px] md:h-[400px] lg:h-[450px] my-12">
-    <!-- Ảnh nền full -->
-    <img src="assets/banner11.jpg" alt="Banner" class="absolute inset-0 w-full h-full object-cover">
-
-    <!-- Overlay mờ riêng (nếu muốn chữ nổi bật) -->
-    <div class="absolute inset-0 bg-black/20"></div>
-
-    <!-- Nội dung text + nút -->
-    <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
-        <h2 class="text-3xl md:text-4xl font-serif italic font-bold text-[#8b3a2b] mb-4">
-            20% Off Your First Order
-        </h2>
-        <p class="text-gray-700 max-w-xl mb-6">
-            Suspendisse ac rhoncus nisl, eu tempor urna. Curabitur vel bibengjg.
+<!-- Giới thiệu -->
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6 md:px-12 text-center">
+        <h2 class="text-4xl font-serif italic font-bold mb-8">Về Chúng Tôi</h2>
+        <p class="max-w-3xl mx-auto text-gray-700 leading-relaxed">
+            Nhà hàng <span class="font-semibold text-[#8b3a2b]">Aroma</span> được thành lập từ năm 2010, nổi tiếng
+            với các món ăn
+            mang đậm phong cách Á – Âu. Không gian sang trọng, ấm cúng cùng đội ngũ đầu bếp chuyên nghiệp mang đến
+            cho bạn trải nghiệm ẩm thực hoàn hảo.
         </p>
-        <button class="bg-[#8b3a2b] text-white px-6 py-3 rounded-md hover:bg-[#6d2d20] transition">
-            Learn More
-        </button>A
     </div>
 </section>
 
+<!-- Bộ sưu tập món ăn -->
+<section class="py-16">
+    <h2 class="text-4xl font-serif italic font-bold text-center mb-12">Món Ăn Đặc Trưng</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 px-6 md:px-12">
+        <div class="overflow-hidden rounded-xl shadow-lg hover:scale-105 transition-transform duration-300">
+            <img src="assets/MonAn/MONAN5.jpg" alt="Dish 1" class="w-full h-72 object-cover">
+            <div class="p-4 text-center bg-white">
+                <h3 class="text-xl font-semibold">Bít Tết Kiểu Âu</h3>
+                <p class="text-gray-600">Thịt bò nhập khẩu, nước sốt rượu vang đậm đà.</p>
+            </div>
+        </div>
 
-<section class="py-12">
-    <!-- Tiêu đề -->
-    <h2 class="text-4xl font-serif italic font-bold text-center mb-8">Khám phá thêm</h2>
+        <div class="overflow-hidden rounded-xl shadow-lg hover:scale-105 transition-transform duration-300">
+            <img src="assets/MonAn/monan2.jpg" alt="Dish 2" class="w-full h-72 object-cover">
+            <div class="p-4 text-center bg-white">
+                <h3 class="text-xl font-semibold">Cá Hồi Áp Chảo</h3>
+                <p class="text-gray-600">Thơm ngon, giàu dinh dưỡng và tốt cho sức khỏe.</p>
+            </div>
+        </div>
 
-    <!-- Tabs -->
-    <div class="flex justify-center space-x-8 border-b border-gray-200 mb-10">
-        <button
-            class="relative pb-2 text-lg font-semibold text-[#8b3a2b] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-[#8b3a2b]">
-            Cake
-        </button>
-        <button class="pb-2 text-lg text-gray-600 hover:text-[#8b3a2b]">Muffins</button>
-        <button class="pb-2 text-lg text-gray-600 hover:text-[#8b3a2b]">Croissant</button>
-        <button class="pb-2 text-lg text-gray-600 hover:text-[#8b3a2b]">Bread</button>
-        <button class="pb-2 text-lg text-gray-600 hover:text-[#8b3a2b]">Tart</button>
-        <button class="pb-2 text-lg text-gray-600 hover:text-[#8b3a2b]">Favorite</button>
-    </div>
-
-    <!-- Grid ảnh -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 px-6 md:px-12">
-        <div class="overflow-hidden rounded-lg shadow-md">
-            <img src="assets/MonAn/monan2.jpg" alt="Cake" class="w-full h-64 object-cover hover:scale-105 transition">
-        </div>
-        <div class="overflow-hidden rounded-lg shadow-md">
-            <img src="assets/MonAn/monan2.jpg" alt="Cake" class="w-full h-64 object-cover hover:scale-105 transition">
-        </div>
-        <div class="overflow-hidden rounded-lg shadow-md">
-            <img src="assets/MonAn/monan2.jpg" alt="Cake" class="w-full h-64 object-cover hover:scale-105 transition">
-        </div>
-        <div class="overflow-hidden rounded-lg shadow-md">
-            <img src="assets/MonAn/MONAN5.jpg" alt="Cake" class="w-full h-64 object-cover hover:scale-105 transition">
-        </div>
-        <div class="overflow-hidden rounded-lg shadow-md">
-            <img src="assets/MonAn/MONAN8.jpg" alt="Cake" class="w-full h-64 object-cover hover:scale-105 transition">
-        </div>
-        <div class="overflow-hidden rounded-lg shadow-md">
-            <img src="assets/MonAn/MONAN7.jpg" alt="Cake" class="w-full h-64 object-cover hover:scale-105 transition">
+        <div class="overflow-hidden rounded-xl shadow-lg hover:scale-105 transition-transform duration-300">
+            <img src="assets/MonAn/monan3.jpg" alt="Dish 3" class="w-full h-72 object-cover">
+            <div class="p-4 text-center bg-white">
+                <h3 class="text-xl font-semibold">Salad Trái Cây</h3>
+                <p class="text-gray-600">Tươi mát, nhẹ nhàng – lựa chọn hoàn hảo cho ngày hè.</p>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="relative w-full h-[300px] md:h-[400px] lg:h-[450px] my-12">
-    <!-- Ảnh nền full -->
-    <img src="assets/banner11.jpg" alt="Banner" class="absolute inset-0 w-full h-full object-cover">
+<!-- Không gian nhà hàng -->
+<section class="py-16 bg-gray-50">
+    <h2 class="text-4xl font-serif italic font-bold text-center mb-12">Không Gian Nhà Hàng</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 md:px-12">
+        <img src="assets/anhnhahang.jpg" alt="Interior 1"
+            class="rounded-xl shadow-md hover:scale-105 transition duration-300">
+        <img src="assets/nhahang2.webp" alt="Interior 2"
+            class="rounded-xl shadow-md hover:scale-105 transition duration-300">
+        <img src="assets/nhahang3.png" alt="Interior 3"
+            class="rounded-xl shadow-md hover:scale-105 transition duration-300">
+    </div>
+</section>
 
-    <!-- Overlay mờ riêng (nếu muốn chữ nổi bật) -->
-    <div class="absolute inset-0 bg-black/20"></div>
+<!-- Đội ngũ đầu bếp -->
+<section class="py-20 bg-gradient-to-b from-white to-gray-100">
+  <h2 class="text-4xl font-serif italic font-bold text-center mb-16 text-gray-800">
+    Đội Ngũ Đầu Bếp
+  </h2>
 
-    <!-- Nội dung text + nút -->
-    <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
-        <h2 class="text-3xl md:text-4xl font-serif italic font-bold text-[#8b3a2b] mb-4">
-            About us
-        </h2>
-        <p class="text-gray-700 max-w-xl mb-6">
-            Suspendisse ac rhoncus nisl, eu tempor urna. Curabitur vel bibengjg.
+  <div class="max-w-6xl mx-auto space-y-20">
+    <!-- Chef 1 -->
+    <div
+      class="flex flex-col md:flex-row items-center bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-500">
+      <!-- Ảnh -->
+      <div class="md:w-1/2">
+        <img src="assets/daubep1.jpg" alt="Chef 1"
+          class="w-full h-80 object-cover md:rounded-r-none hover:scale-105 transition duration-500">
+      </div>
+
+      <!-- Nội dung -->
+      <div class="md:w-1/2 p-8 md:p-12 text-center md:text-left">
+        <h3 class="text-3xl font-bold text-gray-800">Chef Nguyễn Văn An</h3>
+        <p class="text-gray-600 mt-3 mb-6 leading-relaxed">
+          Chuyên gia ẩm thực Á – Âu với hơn 15 năm kinh nghiệm.  
+          Chef An mang đến phong cách kết hợp giữa tinh hoa ẩm thực truyền thống Việt Nam và hương vị hiện đại.
         </p>
-        <button class="bg-[#8b3a2b] text-white px-6 py-3 rounded-md hover:bg-[#6d2d20] transition">
-            Read More
-        </button>
+
+        <div class="flex justify-center md:justify-start gap-5">
+          <a href="#" class="text-gray-500 hover:text-pink-600 transition duration-300">
+            <i class="fab fa-instagram text-2xl"></i>
+          </a>
+          <a href="#" class="text-gray-500 hover:text-blue-500 transition duration-300">
+            <i class="fab fa-telegram text-2xl"></i>
+          </a>
+          <a href="#" class="text-gray-500 hover:text-sky-500 transition duration-300">
+            <i class="fab fa-twitter text-2xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chef 2 (so le ngược lại) -->
+    <div
+      class="flex flex-col md:flex-row-reverse items-center bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-500">
+      <!-- Ảnh -->
+      <div class="md:w-1/2">
+        <img src="assets/daubep2.jpg" alt="Chef 2"
+          class="w-full h-80 object-cover md:rounded-l-none hover:scale-105 transition duration-500">
+      </div>
+
+      <!-- Nội dung -->
+      <div class="md:w-1/2 p-8 md:p-12 text-center md:text-left">
+        <h3 class="text-3xl font-bold text-gray-800">Chef Marie Tran</h3>
+        <p class="text-gray-600 mt-3 mb-6 leading-relaxed">
+          Bếp trưởng bánh ngọt Pháp (Pastry Chef) từng làm việc tại các khách sạn 5 sao châu Âu.  
+          Marie mang đến những món tráng miệng tinh tế và nghệ thuật trình bày đậm phong cách Pháp.
+        </p>
+
+        <div class="flex justify-center md:justify-start gap-5">
+          <a href="#" class="text-gray-500 hover:text-pink-600 transition duration-300">
+            <i class="fab fa-instagram text-2xl"></i>
+          </a>
+          <a href="#" class="text-gray-500 hover:text-blue-500 transition duration-300">
+            <i class="fab fa-telegram text-2xl"></i>
+          </a>
+          <a href="#" class="text-gray-500 hover:text-sky-500 transition duration-300">
+            <i class="fab fa-twitter text-2xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Phản hồi khách hàng -->
+<section class="py-16 bg-gray-50">
+    <h2 class="text-4xl font-serif italic font-bold text-center mb-12">Khách Hàng Nói Gì</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 md:px-12">
+        <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition duration-300">
+            <p class="text-gray-700 italic mb-4">"Không gian rất đẹp và đồ ăn tuyệt vời. Tôi chắc chắn sẽ quay lại!"
+            </p>
+            <h4 class="font-bold text-[#8b3a2b]">– Minh Anh</h4>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition duration-300">
+            <p class="text-gray-700 italic mb-4">"Phục vụ tận tình, đồ ăn chuẩn vị nhà hàng châu Âu."</p>
+            <h4 class="font-bold text-[#8b3a2b]">– Khánh Linh</h4>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition duration-300">
+            <p class="text-gray-700 italic mb-4">"Bữa tối ở đây là một trải nghiệm đáng nhớ cho cả gia đình."</p>
+            <h4 class="font-bold text-[#8b3a2b]">– Anh Tuấn</h4>
+        </div>
     </div>
 </section>
 
-<section class="my-12">
-    <h2 class="text-4xl font-serif italic font-bold text-center mb-8 ">Món Ăn Nổi Bật</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 my-12">
-
-        <!-- Puff Pastry -->
-        <div class="text-center">
-            <img src="assets/MonAn/monan3.jpg" alt="Puff Pastry"
-                class="w-full h-64 object-cover rounded-lg shadow-md mb-4">
-            <h3 class="text-lg font-semibold">Puff Pastry</h3>
-            <p class="text-[#c69c6d] text-lg font-bold mt-2">$8</p>
-        </div>
-
-        <!-- Doughnuts -->
-        <div class="text-center">
-            <img src="assets/MonAn/monan2.jpg" alt="Doughnuts"
-                class="w-full h-64 object-cover rounded-lg shadow-md mb-4">
-            <h3 class="text-lg font-semibold">Doughnuts</h3>
-            <p class="text-[#c69c6d] text-lg font-bold mt-2">$8</p>
-        </div>
-
-        <!-- Brownies -->
-        <div class="text-center">
-            <img src="assets/MonAn/monan4.jpg" alt="Brownies"
-                class="w-full h-64 object-cover rounded-lg shadow-md mb-4">
-            <h3 class="text-lg font-semibold">Brownies</h3>
-            <p class="text-[#c69c6d] text-lg font-bold mt-2">$8</p>
-        </div>
-
-    </div>
-
+<!-- Liên hệ -->
+<section class="py-16 text-center">
+    <h2 class="text-4xl font-serif italic font-bold mb-6">Liên Hệ Với Chúng Tôi</h2>
+    <p class="text-gray-700 mb-8">Số 123, Đường Ẩm Thực, Quận 1, TP.HCM<br>Email: contact@aroma.vn | SĐT: 0909 123
+        456</p>
+    <button
+        class="bg-[#8b3a2b] text-white px-8 py-3 rounded-lg hover:bg-[#6d2d20] transition-transform hover:scale-105">
+        Gửi Tin Nhắn
+    </button>
 </section>

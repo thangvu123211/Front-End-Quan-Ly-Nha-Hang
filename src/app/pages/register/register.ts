@@ -56,9 +56,8 @@ export class Register {
     setTimeout(() => this.toast.show = false, 3000); // ẩn sau 3s
   }
 
-  onSubmit() {
+  TaoTaiKhoan() {
     if (this.registerForm.invalid) {
-      // Kiểm tra từng trường
       const controls = this.registerForm.controls;
 
       if (controls['hoten'].invalid) {
@@ -70,34 +69,51 @@ export class Register {
         this.showToast('Email không hợp lệ! Ví dụ: example@gmail.com', 'warn');
         return;
       }
+
       if (controls['matkhau'].invalid) {
         this.showToast('Mật khẩu tối thiểu 6 ký tự, gồm chữ hoa, thường, số và ký tự đặc biệt!', 'warn');
         return;
       }
+
       if (controls['confirmMatkhau'].invalid ||
         controls['matkhau'].value !== controls['confirmMatkhau'].value) {
         this.showToast('Mật khẩu xác nhận không khớp!', 'warn');
         return;
       }
+
       if (controls['sdt'].invalid) {
         this.showToast('Số điện thoại phải gồm 10-11 số, bắt đầu bằng 0!', 'warn');
         return;
       }
     }
 
+    // ✅ Lấy giá trị từ form
     const { hoten, email, sdt, matkhau } = this.registerForm.value;
 
-    this.authService.register({ hoten, email, sdt, matkhau }).subscribe({
-      next: (res) => {
-        this.showToast(res.message || 'Đăng ký thành công!', 'success');
+    // ✅ Đúng format backend Go đang yêu cầu
+    const data = {
+      name: hoten,
+      email: email,
+      password: matkhau,
+      sdt: sdt
+    };
+
+    // ✅ Gọi API
+    this.authService.register(data).subscribe({
+      next: () => {
+        // ✅ Không lấy message từ backend nữa → luôn hiển thị tiếng Việt
+        this.showToast('Tạo tài khoản thành công!', 'success');
+        
         setTimeout(() => this.router.navigate(['/login']), 1000);
       },
       error: (err) => {
         console.error(err);
-        this.showToast(err.error?.message || 'Đăng ký thất bại!', 'error');
+        // ✅ Gọi lỗi tiếng Việt luôn
+        this.showToast('Đăng ký thất bại! Email có thể đã tồn tại!', 'error');
       }
     });
   }
+
 
   goToLogin() {
     this.router.navigate(['/login']);

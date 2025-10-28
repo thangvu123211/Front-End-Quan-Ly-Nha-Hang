@@ -64,26 +64,18 @@ export class LoginComponent {
       }
     }
 
-    const { email, password } = this.loginForm.value;
+    const data = {
+      email: this.loginForm.value.email,
+      password: this.loginForm.value.password
+    }
 
-    this.authService.login(email, password).subscribe({
+    this.authService.login(this.loginForm.value).subscribe({
       next: (res) => {
-        const role = res.role?.toLowerCase();
-        const state = { message: res.message || 'Đăng nhập thành công!', type: 'success' };
-
-        if (role === 'admin') {
-          this.router.navigate(['/admin'], { state });
-        } else if (role === 'user') {
-          this.router.navigate(['/user'], { state });
-        } else if (role === 'guest') {
-          this.router.navigate(['/account'], { state });
-        } else {
-          this.router.navigate(['/'], { state });
-        }
+        console.log('✅ Đăng nhập thành công:', res);
+        this.authService.redirectByRole(res.role); // tự động điều hướng
       },
       error: (err) => {
-        console.error('Lỗi login:', err);
-        this.showToast(err.error?.message || 'Đăng nhập thất bại', 'error');
+        console.error('❌ Lỗi đăng nhập:', err);
       }
     });
   }

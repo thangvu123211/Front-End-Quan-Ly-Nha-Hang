@@ -1,10 +1,10 @@
 <header class="flex items-center justify-between bg-gray-800 px-6 h-20 shadow">
 
   <!-- Nút thông báo -->
-  <button mat-icon-button [matMenuTriggerFor]="menu" matBadge="{{notificationCount}}" matBadgeColor="warn"
+  <!-- <button mat-icon-button [matMenuTriggerFor]="menu" matBadge="{{notificationCount}}" matBadgeColor="warn"
     [matBadgeHidden]="notificationCount === 0" matBadgePosition="above after" class="text-gray-100">
     <mat-icon>notifications</mat-icon>
-  </button>
+  </button> -->
 
   <div class="hidden md:flex ml-auto mr-4">
     <div class="flex items-center bg-gray-400 rounded-full overflow-hidden shadow-lg">
@@ -63,7 +63,7 @@
   </mat-menu>
 
   <!-- Danh sách thông báo -->
-  <mat-menu #menu="matMenu" class="w-80">
+  <!-- <mat-menu #menu="matMenu" class="w-80">
     <ng-container *ngIf="orders.length > 0; else noOrders">
       <ng-container *ngFor="let order of orders">
         <button mat-menu-item>
@@ -77,5 +77,5 @@
     <ng-template #noOrders>
       <button mat-menu-item disabled>Không có bàn nào gọi món</button>
     </ng-template>
-  </mat-menu>
+  </mat-menu> -->
 </header>

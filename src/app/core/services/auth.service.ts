@@ -4,53 +4,77 @@ import { Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
 
 @Injectable({
-    providedIn: 'root' // tự động inject toàn app
+  providedIn: 'root'
 })
 export class AuthService {
 
-    private apiUrl = 'http://localhost:3000/api/auth';
+  private apiUrl = 'http://localhost:3000';
 
-    constructor(private http: HttpClient , private router:Router) { }
+  constructor(private http: HttpClient, private router: Router) {}
 
-    // Hàm đăng nhập
-    login(email: string, password: string): Observable<any> {
-        return this.http.post(`${this.apiUrl}/login`, { email, matkhau: password }).pipe(
-            tap((res: any) => {
-                // ✅ Xử lý sau khi login thành công (lưu localStorage)
-                const token = res.token || 'guest-token';
-                localStorage.setItem('token', token);
-                localStorage.setItem('user', JSON.stringify(res.user));
-                localStorage.setItem('role', res.role);
-            })
-        );
-    }
-    register(data: {
-        hoten: string;
-        email: string;
-        sdt: string;
-        matkhau: string;
-    }): Observable<any> {
-        return this.http.post(`${this.apiUrl}/register`, {
-            ...data,
-            confirmMatkhau: data.matkhau // gửi kèm xác nhận mật khẩu
-        });
-    }
+  // 🔹 Đăng nhập
+  login(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/login`, data).pipe(
+      tap((res: any) => {
+        if (res.token) {
+          localStorage.setItem('token', res.token);
+          localStorage.setItem('role', res.role || '');
+          localStorage.setItem('user', JSON.stringify(res.user || {}));
+        }
+      })
+    );
+  }
 
-    // Hàm đăng xuất
-    logout() {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        localStorage.removeItem('role');
-        this.router.navigate(['/login']);
-    }
+  // 🔹 Đăng ký
+  register(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/register`, data);
+  }
 
-    // Lấy role người dùng
-    getRole(): string | null {
-        return localStorage.getItem('role');
-    }
+  // 🔹 Lưu token thủ công (nếu cần)
+  saveToken(token: string) {
+    localStorage.setItem('token', token);
+  }
 
-    // Kiểm tra login hay chưa
-    isLoggedIn(): boolean {
-        return !!localStorage.getItem('token');
+  // 🔹 Lấy token hiện tại
+  getToken() {
+    return localStorage.getItem('token');
+  }
+
+  // 🔹 Lấy thông tin user
+  getUser() {
+    const user = localStorage.getItem('user');
+    return user ? JSON.parse(user) : null;
+  }
+
+  // 🔹 Lấy vai trò hiện tại
+  getRole(): string | null {
+    return localStorage.getItem('role');
+  }
+
+  // 🔹 Kiểm tra đã đăng nhập hay chưa
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
+  }
+
+  // 🔹 Đăng xuất
+  logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    localStorage.removeItem('role');
+    this.router.navigate(['/login']);
+  }
+
+  // 🔹 Chuyển hướng theo role
+  redirectByRole(role: string) {
+    role = role?.toLowerCase();
+    if (role === 'admin') {
+      this.router.navigate(['/admin']);
+    } else if (role === 'user') {
+      this.router.navigate(['/user']);
+    } else if (role === 'customer') {
+      this.router.navigate(['/customer']);
+    } else {
+      this.router.navigate(['/account']);
     }
+  }
 }

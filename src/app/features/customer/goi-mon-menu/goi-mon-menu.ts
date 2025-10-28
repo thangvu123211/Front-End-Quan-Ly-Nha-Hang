@@ -11,7 +11,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input'; // ✅ bổ sung
 import { ActivatedRoute } from '@angular/router';
 import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
-import { SocketService } from '../../../core/services/socket.service';
 
 @Component({
   selector: 'app-goi-mon-menu',
@@ -53,7 +52,7 @@ export class GoiMonMenu implements OnInit {
   }
 
 
-  constructor(private http: HttpClient, private dialog: MatDialog, private route: ActivatedRoute,private socketService: SocketService) { }
+  constructor(private http: HttpClient, private dialog: MatDialog, private route: ActivatedRoute) { }
   /** Lấy tất cả món ăn */
   getAllMonAn() {
     this.http.get<any>("http://localhost:3000/api/customer/menu")
@@ -153,13 +152,6 @@ export class GoiMonMenu implements OnInit {
       .subscribe({
         next: res => {
           this.showNotification(`Gọi món thành công! Mã hóa đơn: ${res.maHD}`, "success");
-            this.socketService.emitOrder({
-            maHD: res.maHD,
-            tenBan: this.tenBan,
-            tongTien: this.tongTien,
-            thoiGian: new Date(),
-            chiTiet: this.gioHang
-          });
           this.huyGioHang();
         },
         error: err => {

@@ -6,7 +6,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { ToastMessageComponent } from '../../../Shared/toasts_message/toast-message/toast-message';
 import { ConfirmDialogComponent } from '../../../Shared/dialogs/confirm-dialog/confirm-dialog';
-import { SocketService } from '../../../core/services/socket.service';
 
 @Component({
   selector: 'app-xem-hoa-don',
@@ -27,7 +26,7 @@ export class XemHoaDon implements OnInit {
   toastType: 'success' | 'warn' | 'error' = 'success';
   showToast = false;
 
-  constructor(private http: HttpClient, private dialog: MatDialog, private socketService: SocketService) { }
+  constructor(private http: HttpClient, private dialog: MatDialog) { }
 
   // ✅ Toast helper
   showToastMessage(message: string, type: 'success' | 'warn' | 'error' = 'success') {
@@ -195,9 +194,6 @@ export class XemHoaDon implements OnInit {
   ngOnInit(): void {
     this.load_listHoaDon();
     this.load_listMonAn();
-    this.socketService.onNewOrder((order) => {
-      this.load_listHoaDon(); // ✅ refresh danh sách hóa đơn
-    });
 
     // // 🔔 Nếu cần, cũng nghe khi khách hàng được báo xác nhận
     // this.socketService.onOrderConfirmed((data) => {
